@@ -1,0 +1,21 @@
+I4: beta=  2 d=133 t=     1.2s no
+I4: beta=  4 d=133 t=     1.3s no
+I4: beta=  6 d=133 t=     1.3s no
+I4: beta=  8 d=133 t=     1.4s no
+I4: beta= 10 d=133 t=     1.6s no
+I4: beta= 12 d=133 t=     1.8s no
+I4: beta= 14 d=133 t=     2.0s no
+I4: beta= 16 d=133 t=     2.3s no
+I4: beta= 18 d=133 t=     2.5s no
+I4: beta= 20 d=133 t=     2.8s no
+I4: beta= 22 d=133 t=     3.1s no
+I4: beta= 24 d=133 t=     3.3s no
+I4: beta= 26 d=133 t=     3.6s no
+I4: beta= 28 d=133 t=     3.9s no
+I4: beta= 30 d=133 t=     4.2s no
+I4: beta= 32 d=133 t=     4.5s no
+I4: beta= 34 d=133 t=     4.9s no
+I4: beta= 36 d=133 t=     5.2s no
+I4: beta= 38 d=133 t=     5.8s no
+I4: beta= 40 d=133 t=     6.4s solved
+wrote /work/results/attack/I4.json

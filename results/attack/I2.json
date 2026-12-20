@@ -1,0 +1,21 @@
+{
+  "name": "I2",
+  "seed": 4729,
+  "n": 40,
+  "alpha": 0.015,
+  "q": 1601,
+  "m": 1600,
+  "sigma": 9.5806,
+  "tau": 10,
+  "m_sub": 99,
+  "d": 100,
+  "beta": 22,
+  "seconds": 1.31,
+  "residual": {
+    "l2": 389.36615158485466,
+    "linf": 32,
+    "sigma_sqrt_m": 383.2239545536163,
+    "matches_planted_secret": true,
+    "accepted": true
+  }
+}

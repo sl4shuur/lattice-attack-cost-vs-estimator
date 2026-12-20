@@ -1,0 +1,13 @@
+I3: beta=  2 d=115 t=     0.7s no
+I3: beta=  4 d=115 t=     0.8s no
+I3: beta=  6 d=115 t=     0.8s no
+I3: beta=  8 d=115 t=     0.9s no
+I3: beta= 10 d=115 t=     1.0s no
+I3: beta= 12 d=115 t=     1.1s no
+I3: beta= 14 d=115 t=     1.3s no
+I3: beta= 16 d=115 t=     1.5s no
+I3: beta= 18 d=115 t=     1.7s no
+I3: beta= 20 d=115 t=     1.8s no
+I3: beta= 22 d=115 t=     2.0s no
+I3: beta= 24 d=115 t=     2.2s solved
+wrote /work/results/attack/I3.json
