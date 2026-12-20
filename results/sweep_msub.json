@@ -158,5 +158,45 @@
     "beta": null,
     "seconds": 86.69,
     "verified": false
+  },
+  {
+    "name": "I4",
+    "n": 50,
+    "alpha": 0.01,
+    "m_sub": 125,
+    "d": 126,
+    "beta": 40,
+    "seconds": 5.47,
+    "verified": true
+  },
+  {
+    "name": "I4",
+    "n": 50,
+    "alpha": 0.01,
+    "m_sub": 150,
+    "d": 151,
+    "beta": 24,
+    "seconds": 4.57,
+    "verified": true
+  },
+  {
+    "name": "I4",
+    "n": 50,
+    "alpha": 0.01,
+    "m_sub": 175,
+    "d": 176,
+    "beta": 26,
+    "seconds": 7.31,
+    "verified": true
+  },
+  {
+    "name": "I4",
+    "n": 50,
+    "alpha": 0.01,
+    "m_sub": 200,
+    "d": 201,
+    "beta": 24,
+    "seconds": 9.15,
+    "verified": true
   }
 ]
