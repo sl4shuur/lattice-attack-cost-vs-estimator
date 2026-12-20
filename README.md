@@ -108,7 +108,11 @@ The runs use `m_sub = 3n`, because it is as good as `4n` and takes about half th
 
 The condition asks for a larger block size at 22 of the 25 points, with a median ratio of 1.67. The three low points are all `I1`, where it returns 2, the bottom of the search range.
 
-How far it is off depends on how hard the point is, and not in the direction I expected. It is loosest where the attack is easy: at `I2` with `d = 121` it asks for 24 while the attack needs 7. It is tightest where the attack is hard. The hardest point in the sweep is `I4` at `d = 101`, the only one the capped sweep failed to solve. The condition says `beta = 81` there. Raising the cap to 80 and re-running ([`results/i4_high_cap.json`](results/i4_high_cap.json)) solved it at `beta = 78` after 2 h 34 min, so the condition was 4% high at the one point where the answer really matters.
+How far it is off is not explained by anything I measured. Over the 25 points none of `d`, the measured `beta`, `beta/d` or `d/n` orders the gap, and the real Gram-Schmidt profile stays within a few percent of the straight line the condition assumes, at `d = 81` as much as at `d = 101` ([`results/condition_gap/`](results/condition_gap)).
+
+Much of the scatter is seed noise, because the sweep is one draw per point. At `I2` with `d = 121` the ratio falls from 3.43 to 1.80 once the six-seed mean replaces the single run. At `I2` with `d = 81`, which gives the ratio 1.65, only 5 of 10 seeds solve below `beta = 60` at all, and those five need 41 to 58 ([`results/i2_seed_tail.json`](results/i2_seed_tail.json)).
+
+The closest single point is `I4` at `d = 101`, the one run the capped sweep failed to solve. The condition says `beta = 81` there; raising the cap to 80 solved it at `beta = 78` after 2 h 34 min ([`results/i4_high_cap.json`](results/i4_high_cap.json)). That is 4% high, but at 2 h 34 min a run I could not repeat it over seeds, so it is one measurement and not a trend.
 
 My first guess for the mismatch was that the small-`d` bases are still `q`-ary, which the GSA cannot describe. [`scripts/basis_shape.py`](scripts/basis_shape.py) measures the Gram-Schmidt profile and says otherwise ([`results/basis_shape.json`](results/basis_shape.json)): at `d = 81, 91, 101` no norm is left at `q`, while at `d = 121, 136, 151` some still are. The `q`-ary shape is at the large end, not the small one.
 
