@@ -131,6 +131,14 @@ The model's rms error is 3.19 against the seed 4729 run and 3.39 against the mea
 
 The per-seed table is in [`results/summary.md`](results/summary.md).
 
+### The one outlier
+
+The widest spread above is `I2`, 7 to 27, and it comes from a single run at seed 4733. [`scripts/i2_seed_tail.py`](scripts/i2_seed_tail.py) runs `I2` over 46 seeds ([`results/i2_seed_tail.json`](results/i2_seed_tail.json)): the median `beta` is 13 with a standard deviation of 4.3, 37 of the 46 runs land within 5 of the median, and only one reaches 27.
+
+Part of the cause is real. The error vector drawn for seed 4733 is 1.17 times its expected length over the 120 embedded samples, which puts it above 99.6% of that distribution ([`results/outlier_i2/by_instance.json`](results/outlier_i2/by_instance.json)).
+
+A long error alone does not explain 27. The same seed needs only 11 at `m_sub = 160` and 13 at `m_sub = 200` ([`results/outlier_i2/by_msub.json`](results/outlier_i2/by_msub.json)), and only 17 when the block size grows by 3 instead of 1 ([`results/outlier_i2/by_schedule.json`](results/outlier_i2/by_schedule.json)). So 27 is a long error plus an unlucky schedule, not a hard instance, and the `+-5` error bar stands.
+
 ### Timings
 
 Timings are single-threaded, on one core of the container, and include LLL on the generating set.

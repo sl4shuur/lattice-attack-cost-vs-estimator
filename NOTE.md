@@ -35,7 +35,7 @@ The model is `beta = 5.930 * n/ln(q/sigma) - 37.831`, fitted on five points whos
 
 1. Different secret. Ours is uniform mod `q`, Kyber's is small. A small secret changes the attack, so the estimator puts the secret into the lattice too and uses `d = 998`. Our embedding never does that.
 2. Different number of samples. We have `m = n^2` and picked `m_sub = 3n`, a choice worth a factor of 2 to 9 in `beta`. Kyber gives `m = n = 512`, so the choice does not exist.
-3. The fit is noisy, and so is what it was fitted to. Its residuals have an rms of 3.46, and repeating the six instances over six seeds gives spreads of 5 to 20 block sizes. An error in the slope grows with `x`, and Kyber's `x` is 6.7 times larger than any we fitted.
+3. The fit is noisy, and so is what it was fitted to. Its residuals have an rms of 3.46, and repeating the six instances over six seeds gives spreads of 5 to 20 block sizes, the widest of which is one rare run. An error in the slope grows with `x`, and Kyber's `x` is 6.7 times larger than any we fitted.
 4. Wrong size range. Below `beta = 40` the estimator reads `delta(beta)` off a measured table; the formula only takes over above that. Every point we fitted sits in the table range, so the line we drew describes behaviour that does not continue to `beta` near 400.
 
 One more difference, outside that list: Kyber is module-LWE, so its matrix is structured and ours is not.
