@@ -20,7 +20,7 @@ The model is `beta = 5.930 * n/ln(q/sigma) - 37.831`. It was fitted on five poin
 
 1. Different secret. Our secret is uniform mod `q`. Kyber's secret is small. A small secret changes the attack, so the estimator also puts the secret into the lattice and uses `d = 998`. Our embedding never does that.
 2. Different number of samples. We have `m = n^2` and picked `m_sub = 3n`. That choice alone changed `beta` by a factor of 2 to 9. Kyber gives `m = n = 512`, so there is no such choice.
-3. The fit is noisy. Its residuals have an rms of 3.46 on the five points it was fitted on. Repeating the six instances with two more seeds gives a spread of 4 to 14 block sizes, so one measurement is only good to about `+-5`, and to `+-7` on `I4`. An error in the slope grows with `x`, and `x` is 6.7 times larger for Kyber than anywhere we fitted.
+3. The fit is noisy, and so is the thing it is fitted to. Its residuals have an rms of 3.46 on the five points used. Repeating the six instances over six seeds gives spreads of 5 to 20 block sizes, so one measurement carries a wide error bar. An error in the slope grows with `x`, and `x` is 6.7 times larger for Kyber than anywhere we fitted.
 4. Wrong size range. The block size needed follows from a condition on `delta(beta)`, the quality factor of BKZ. The usual formula for `delta(beta)` only holds for `beta` above about 50, and every point we fitted is below 25. The line we drew describes behaviour that does not continue up to `beta ~ 400`.
 
 Kyber is module-LWE, so its matrix is structured, while ours is uniform.

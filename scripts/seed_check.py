@@ -9,7 +9,7 @@ from lwebonus.params import ALL_PARAMS, SEED
 
 ROOT = Path(__file__).resolve().parents[1]
 
-EXTRA_SEEDS = (SEED + 1, SEED + 2)
+EXTRA_SEEDS = tuple(SEED + offset for offset in range(1, 6))
 OUTPUT = ROOT / "results" / "seed_check.json"
 
 

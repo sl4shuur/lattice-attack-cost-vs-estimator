@@ -25,3 +25,16 @@ Empirical model fitted on I1-I5: beta = 5.930 * n/ln(q/sigma) - 37.831
 | I4 | 2500 | 493.4 | 499.3 | 45 | yes |
 | I5 | 3600 | 432.2 | 431.7 | 28 | yes |
 | I6 | 4225 | 540.6 | 548.3 | 31 | yes |
+
+## Noise between seeds
+
+| inst | runs | min beta | max beta | mean beta | model beta |
+|---|---|---|---|---|---|
+| I1 | 6 | 2 | 7 | 4.5 | 5.1 |
+| I2 | 6 | 7 | 27 | 13.3 | 8.5 |
+| I3 | 6 | 11 | 17 | 14.3 | 12.1 |
+| I4 | 6 | 15 | 29 | 21.7 | 15.8 |
+| I5 | 6 | 15 | 21 | 17.2 | 19.4 |
+| I6 | 6 | 22 | 29 | 25.5 | 24.2 |
+
+Rms error of the model: 3.19 against the seed 4729 run, 3.39 against the mean over seeds.

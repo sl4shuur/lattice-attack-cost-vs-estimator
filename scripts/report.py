@@ -2,11 +2,12 @@
 
 import json
 from pathlib import Path
+from statistics import mean
 
 import matplotlib
 
 from lwebonus.model import BetaModel, fit
-from lwebonus.params import ALL_PARAMS, BY_NAME, CALIBRATION, HOLDOUT
+from lwebonus.params import ALL_PARAMS, BY_NAME, CALIBRATION, HOLDOUT, SEED
 
 matplotlib.use("Agg")  # the container has no display
 
@@ -149,6 +150,49 @@ def plot_sweep(path: Path) -> None:
     figure.savefig(path, dpi=150)
 
 
+SEED_COLUMNS = ("inst", "runs", "min beta", "max beta", "mean beta", "model beta")
+
+
+def betas_per_seed(attacks: dict[str, dict]) -> dict[str, list[int]]:
+    """Observed beta for every seed we ran, starting with the main one."""
+    per_instance = {name: [run["beta"]] for name, run in attacks.items()}
+    for row in json.loads((RESULTS / "seed_check.json").read_text()):
+        per_instance[row["name"]].append(row["beta"])
+    return per_instance
+
+
+def seed_table(attacks: dict[str, dict], model: BetaModel) -> str:
+    rows = []
+    for params in done(attacks):
+        betas = betas_per_seed(attacks)[params.name]
+        rows.append(
+            (
+                params.name,
+                len(betas),
+                min(betas),
+                max(betas),
+                f"{mean(betas):.1f}",
+                f"{model.predict(params):.1f}",
+            )
+        )
+    return markdown_table(SEED_COLUMNS, rows)
+
+
+def seed_errors(attacks: dict[str, dict], model: BetaModel) -> tuple[float, float]:
+    """Rms error of the model against the main run and against the mean over seeds."""
+    per_instance = betas_per_seed(attacks)
+    single, averaged = [], []
+    for params in done(attacks):
+        betas = per_instance[params.name]
+        single.append(betas[0] - model.predict(params))
+        averaged.append(mean(betas) - model.predict(params))
+    return _rms(single), _rms(averaged)
+
+
+def _rms(values: list[float]) -> float:
+    return (sum(value * value for value in values) / len(values)) ** 0.5
+
+
 def formula(model: BetaModel) -> str:
     sign = "-" if model.intercept < 0 else "+"
     return f"{model.slope:.3f} * n/ln(q/sigma) {sign} {abs(model.intercept):.3f}"
@@ -157,6 +201,7 @@ def formula(model: BetaModel) -> str:
 def main() -> None:
     attacks, estimator = load_attacks(), load_estimator()
     model = fit_model(attacks)
+    single, averaged = seed_errors(attacks, model)
 
     summary = RESULTS / "summary.md"
     summary.write_text(
@@ -165,7 +210,10 @@ def main() -> None:
         "## Block size\n\n" + block_size_table(attacks, estimator, model) + "\n"
         "`estimator beta` is 40 everywhere because 40 is the lowest value "
         "`primal_usvp` can return.\n\n"
-        "## Verification on all m samples\n\n" + verification_table(attacks)
+        "## Verification on all m samples\n\n" + verification_table(attacks) + "\n"
+        "## Noise between seeds\n\n" + seed_table(attacks, model) + "\n"
+        f"Rms error of the model: {single:.2f} against the seed {SEED} run, "
+        f"{averaged:.2f} against the mean over seeds.\n"
     )
     plot(attacks, estimator, model, RESULTS / "summary.png")
     plot_sweep(RESULTS / "sweep.png")

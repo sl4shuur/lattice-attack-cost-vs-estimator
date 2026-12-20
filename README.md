@@ -103,9 +103,11 @@ The table above uses `m_sub = 3n`, which is our choice and not the estimator's. 
 
 ### Noise from the seed
 
-Each row above is one draw. [`scripts/seed_check.py`](scripts/seed_check.py) repeats all six with two more seeds ([`results/seed_check.json`](results/seed_check.json)), and `beta` moves a lot: `I1` 3-7, `I2` 7-13, `I3` 11-17, `I4` 15-29, `I5` 15-21, `I6` 22-28.
+Each row above is one draw. [`scripts/seed_check.py`](scripts/seed_check.py) repeats all six with five more seeds ([`results/seed_check.json`](results/seed_check.json)). Over six seeds `beta` moves a lot: `I1` 2-7, `I2` 7-27, `I3` 11-17, `I4` 15-29, `I5` 15-21, `I6` 22-29. Most spreads are 5 to 7, but `I2` and `I4` have single runs far above the rest.
 
-The model is closer to the 3-seed mean than to the single seed 4729 run: over the six instances its rms error is 2.43 against the mean and 3.19 against that one run. For `I6` the model says 24.2 and the three seeds average 24.3. So a single measured `beta` should be read as `+-5`, or `+-7` on `I4`, and the model is about as accurate as that noise allows.
+The model's rms error is 3.19 against the seed 4729 run and 3.39 against the mean over seeds, so it is smaller than the seed noise itself. For every instance, including the hold-out `I6`, the predicted `beta` falls inside the measured range. A single measured `beta` therefore carries a wide error bar, and the model is as accurate as this kind of measurement allows.
+
+The per-seed table is in [`results/summary.md`](results/summary.md).
 
 ### Timings
 
