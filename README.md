@@ -104,9 +104,15 @@ The model follows the average better than any single run. Over the six instances
 
 Timings are single-threaded, on one core of the container, and include LLL on the generating set. Re-running all six gives the same `beta` and the same residual norms, so the numbers above are reproducible.
 
-## Short note
+## Deliverables
 
-[`NOTE.md`](NOTE.md) compares the estimator with the measurements and asks whether the model may be used at `n = 512`.
+| file | what it holds |
+|---|---|
+| [`I6_forecast.md`](I6_forecast.md) | the two predictions for `I6`, committed before the attack (tag `i6-forecast`) |
+| [`NOTE.md`](NOTE.md) | the short note: estimator against measurement, and `n = 512` |
+| [`MY_FORECAST.md`](MY_FORECAST.md) | my own forecast for `T1` and `T2`, written last |
+| [`results/summary.md`](results/summary.md) | block size table and residual table |
+| [`results/`](results) | every raw result as JSON, plus the logs |
 
 ## References
 
