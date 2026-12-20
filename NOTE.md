@@ -4,9 +4,9 @@
 
 `LWE.primal_usvp` returned `beta = 40` for all six instances. The attack needed `3, 7, 17, 19, 15, 23`.
 
-The 40 is a floor, not an answer: the search over block sizes starts at 40 (`estimator/lwe_primal.py:245-252`), so the function cannot return less. It is a correct upper bound and nothing more.
+The 40 is a floor, not an answer: the search starts at 40 (`estimator/lwe_primal.py:245-252`), so the function cannot return less. It is a correct upper bound and nothing more.
 
-The model underneath is still defined below 40. The root-Hermite factors it uses for `beta <= 40` are a measured table from real `fpylll` runs (`estimator/reduction.py:22-68`), so the uSVP condition can be evaluated there directly. [`scripts/estimator_condition.py`](scripts/estimator_condition.py) does that:
+The model underneath is still defined below 40, because the root-Hermite factors it uses for `beta <= 40` are a table measured with `fpylll` (`estimator/reduction.py:22-68`). [`scripts/estimator_condition.py`](scripts/estimator_condition.py) evaluates the condition there directly:
 
 | inst | reported by primal_usvp | smallest beta its condition allows | measured at `m_sub = 3n` | measured at the estimator's `d` |
 |---|---|---|---|---|
@@ -19,11 +19,9 @@ The model underneath is still defined below 40. The root-Hermite factors it uses
 
 The model itself is 1.5 to 1.7 times high on `I3`-`I6`, 2.9 times high on `I2`, and slightly low on `I1`. Across the 25 sweep points the picture is the same: too high at 19 of the 22 points where both sides give a number, median ratio 1.67. So the real answer is "about 1.7 times the block size you need", not the flat 40. The three low points are all `I1`, where the condition returns 2, the bottom of the search range.
 
-Two things keep it coarse. The table of root-Hermite factors has seven entries below 40, so the answer lands on its steps. And the estimator picks its own `d` (83 to 175) while we use `m_sub = 3n` (`d` = 121 to 196), which is worth a factor of 2 to 9 by itself.
+Two things keep it coarse: the table has seven entries below 40, so answers land on its steps, and the estimator picks its own `d` (83 to 175) while we use `d = 121 to 196`, worth a factor of 2 to 9 by itself. The condition has a range of its own too: at the three sweep points where it finds no solution but the attack succeeds, the block size is a large part of the dimension (`48/81`, `38/91`), and the condition assumes `beta` much smaller than `d`.
 
 None of this is a bug. The floor is a design choice: the cost model it reports (`RC.MATZOV`) describes sieving, which means nothing at `beta < 40`. The tool answers "how expensive", not "what block size will my laptop need".
-
-The condition also has a range of its own: at the three sweep points where it finds no solution but the attack succeeds, the block size needed is a large part of the dimension (`48/81`, `38/91`), and the condition is derived for `beta` much smaller than `d`.
 
 For an engineer: use `lattice-estimator` to choose parameters for a real scheme. For a small instance, measure. If you want a number from it anyway, read its condition instead of its reported block size.
 
@@ -31,7 +29,7 @@ For an engineer: use `lattice-estimator` to choose parameters for a real scheme.
 
 No.
 
-The model is `beta = 5.930 * n/ln(q/sigma) - 37.831`, fitted on five points whose `x = n/ln(q/sigma)` lies between 7.24 and 9.65. ML-KEM-512 has `n = 512`, `q = 3329` and a centred binomial error with standard deviation 1.2247, so `x = 64.75`: 6.7 times the largest `x` we fitted. The model gives `beta = 346`, against the estimator's `beta = 406, d = 998, ~2^143.8` operations. The 15% gap looks good, but it is luck. Four reasons not to trust the number:
+The model is `beta = 5.930 * n/ln(q/sigma) - 37.831`, fitted on five points whose `x` lies between 7.24 and 9.65. ML-KEM-512 has `n = 512`, `q = 3329` and a centred binomial error of standard deviation 1.2247, so `x = 64.75`: 6.7 times the largest `x` we fitted. The model gives `beta = 346`, against the estimator's `beta = 406, d = 998, ~2^143.8` operations. The 15% gap looks good, but it is luck. Four reasons not to trust it:
 
 1. Different secret. Ours is uniform mod `q`, Kyber's is small. A small secret changes the attack, so the estimator puts the secret into the lattice too and uses `d = 998`. Our embedding never does that.
 2. Different number of samples. We have `m = n^2` and picked `m_sub = 3n`, a choice worth a factor of 2 to 9 in `beta`. Kyber gives `m = n = 512`, so the choice does not exist.
