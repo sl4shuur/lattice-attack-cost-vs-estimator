@@ -7,22 +7,22 @@
   {
     "seed": 4730,
     "beta": 13,
-    "seconds": 1.86
+    "seconds": 1.82
   },
   {
     "seed": 4731,
     "beta": 11,
-    "seconds": 1.63
+    "seconds": 1.62
   },
   {
     "seed": 4732,
     "beta": 9,
-    "seconds": 1.41
+    "seconds": 1.4
   },
   {
     "seed": 4733,
     "beta": 27,
-    "seconds": 3.97
+    "seconds": 3.96
   },
   {
     "seed": 4734,
@@ -37,7 +37,7 @@
   {
     "seed": 4736,
     "beta": 11,
-    "seconds": 1.63
+    "seconds": 1.64
   },
   {
     "seed": 4737,
@@ -47,7 +47,7 @@
   {
     "seed": 4738,
     "beta": 15,
-    "seconds": 2.08
+    "seconds": 2.07
   },
   {
     "seed": 4739,
@@ -72,22 +72,22 @@
   {
     "seed": 4743,
     "beta": 13,
-    "seconds": 1.87
+    "seconds": 1.88
   },
   {
     "seed": 4744,
     "beta": 15,
-    "seconds": 2.06
+    "seconds": 2.07
   },
   {
     "seed": 4745,
     "beta": 7,
-    "seconds": 1.21
+    "seconds": 1.22
   },
   {
     "seed": 4746,
     "beta": 15,
-    "seconds": 2.08
+    "seconds": 2.07
   },
   {
     "seed": 4747,
@@ -107,17 +107,17 @@
   {
     "seed": 4750,
     "beta": 13,
-    "seconds": 1.83
+    "seconds": 1.82
   },
   {
     "seed": 4751,
     "beta": 15,
-    "seconds": 2.1
+    "seconds": 2.09
   },
   {
     "seed": 4752,
     "beta": 11,
-    "seconds": 1.61
+    "seconds": 1.6
   },
   {
     "seed": 4753,
@@ -132,62 +132,62 @@
   {
     "seed": 4755,
     "beta": 11,
-    "seconds": 1.6
+    "seconds": 1.59
   },
   {
     "seed": 4756,
     "beta": 21,
-    "seconds": 2.95
+    "seconds": 2.92
   },
   {
     "seed": 4757,
     "beta": 13,
-    "seconds": 1.84
+    "seconds": 1.83
   },
   {
     "seed": 4758,
     "beta": 17,
-    "seconds": 2.34
+    "seconds": 2.32
   },
   {
     "seed": 4759,
     "beta": 7,
-    "seconds": 1.21
+    "seconds": 1.2
   },
   {
     "seed": 4760,
     "beta": 12,
-    "seconds": 1.69
+    "seconds": 1.7
   },
   {
     "seed": 4761,
     "beta": 17,
-    "seconds": 2.31
+    "seconds": 2.32
   },
   {
     "seed": 4762,
     "beta": 15,
-    "seconds": 2.08
+    "seconds": 2.07
   },
   {
     "seed": 4763,
     "beta": 11,
-    "seconds": 1.61
+    "seconds": 1.62
   },
   {
     "seed": 4764,
     "beta": 15,
-    "seconds": 2.1
+    "seconds": 2.09
   },
   {
     "seed": 4765,
     "beta": 17,
-    "seconds": 2.35
+    "seconds": 2.32
   },
   {
     "seed": 4766,
     "beta": 11,
-    "seconds": 1.61
+    "seconds": 1.6
   },
   {
     "seed": 4767,
@@ -197,22 +197,22 @@
   {
     "seed": 4768,
     "beta": 11,
-    "seconds": 1.62
+    "seconds": 1.61
   },
   {
     "seed": 4769,
     "beta": 13,
-    "seconds": 1.89
+    "seconds": 1.85
   },
   {
     "seed": 4770,
     "beta": 15,
-    "seconds": 2.07
+    "seconds": 2.06
   },
   {
     "seed": 4771,
     "beta": 7,
-    "seconds": 1.23
+    "seconds": 1.22
   },
   {
     "seed": 4772,
@@ -227,6 +227,6 @@
   {
     "seed": 4774,
     "beta": 15,
-    "seconds": 2.09
+    "seconds": 2.07
   }
 ]

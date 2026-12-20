@@ -52,6 +52,7 @@ The runs that take real time print one line per block size, and that output is w
 ./scripts/in_sage.sh sage -python -m lwebonus.cli I1 2>&1 | tee results/logs/I1.log
 ./scripts/in_sage.sh sage -python scripts/sweep_msub.py 2>&1 | tee results/logs/sweep_msub.log
 ./scripts/in_sage.sh sage -python scripts/seed_check.py 2>&1 | tee results/logs/seed_check.log
+./scripts/in_sage.sh sage -python scripts/i2_seed_tail.py 2>&1 | tee results/logs/i2_seed_tail.log
 ```
 
 Three result directories need explicit arguments. `--m-sub 82` is `d - 1` for `I1` in [`results/estimator.json`](results/estimator.json); the last command is the single expensive run, about 2.5 hours:
