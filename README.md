@@ -82,7 +82,7 @@ beta = 5.930 * n/ln(q/sigma) - 37.831
 
 On the hold-out `I6` it predicted `beta = 24` and the attack needed `23`. The prediction was committed in [`I6_forecast.md`](I6_forecast.md) before the run. `lattice-estimator` returned `beta = 40` for all six instances.
 
-Timings are single-threaded, on one core of the container, and include LLL on the generating set.
+Timings are single-threaded, on one core of the container, and include LLL on the generating set. Re-running all six gives the same `beta` and the same residual norms, so the numbers above are reproducible.
 
 ## Short note
 
