@@ -39,23 +39,34 @@ git clone https://github.com/malb/lattice-estimator.git && git -C lattice-estima
 [`scripts/in_sage.sh`](scripts/in_sage.sh) wraps the `docker run` call, mounts the repo at `/work` and names the image by digest, so docker pulls the right one on the first call:
 
 ```bash
-./scripts/in_sage.sh sage -python scripts/run_estimator.py   # estimator.json, kyber512.json
-./scripts/in_sage.sh sage -python scripts/sweep_msub.py      # sweep_msub.json
-./scripts/in_sage.sh sage -python -m lwebonus.cli I1         # attack/I1.json
-./scripts/in_sage.sh sage -python scripts/seed_check.py      # seed_check.json
+./scripts/in_sage.sh sage -python scripts/run_estimator.py        # estimator.json, kyber512.json
 ./scripts/in_sage.sh sage -python scripts/estimator_condition.py  # estimator_min_beta.json, condition_vs_sweep.json
-./scripts/in_sage.sh sage -python scripts/report.py          # summary.md, summary.png, sweep.png
+./scripts/in_sage.sh sage -python scripts/basis_shape.py          # basis_shape.json
+./scripts/in_sage.sh sage -python scripts/report.py               # summary.md, model.json, summary.png, sweep.png
 ./scripts/in_sage.sh sage -python -m pytest -q
 ```
 
-The runs in [`results/attack_at_estimator_d/`](results/attack_at_estimator_d) and [`results/repeat/`](results/repeat) use the same entry point with explicit arguments:
+The runs that take real time print one line per block size, and that output is what [`results/logs/`](results/logs) holds:
 
 ```bash
-./scripts/in_sage.sh sage -python -m lwebonus.cli I1 --m-sub 82 --out /work/results/attack_at_estimator_d/I1.json
-./scripts/in_sage.sh sage -python -m lwebonus.cli I1 --out /work/results/repeat/I1.json
+./scripts/in_sage.sh sage -python -m lwebonus.cli I1 2>&1 | tee results/logs/I1.log
+./scripts/in_sage.sh sage -python scripts/sweep_msub.py 2>&1 | tee results/logs/sweep_msub.log
+./scripts/in_sage.sh sage -python scripts/seed_check.py 2>&1 | tee results/logs/seed_check.log
 ```
 
-[`results/logs/`](results/logs) holds the stdout of the attack runs and of the sweep.
+Three result directories need explicit arguments. `--m-sub 82` is `d - 1` for `I1` in [`results/estimator.json`](results/estimator.json); the last command is the single expensive run, about 2.5 hours:
+
+```bash
+./scripts/in_sage.sh sage -python -m lwebonus.cli I1 --m-sub 82 --out /work/results/attack_at_estimator_d/I1.json 2>&1 | tee results/logs/est_d_I1.log
+./scripts/in_sage.sh sage -python -m lwebonus.cli I1 --out /work/results/repeat/I1.json
+./scripts/in_sage.sh sage -python -m lwebonus.cli I4 --m-sub 100 --max-beta 80 --out /work/results/i4_high_cap.json 2>&1 | tee results/logs/i4_high_cap.log
+```
+
+Lint and format run outside the image, which has no `ruff`:
+
+```bash
+uvx ruff@0.14.3 check src tests scripts && uvx ruff@0.14.3 format --check src tests scripts
+```
 
 ## Attack
 
