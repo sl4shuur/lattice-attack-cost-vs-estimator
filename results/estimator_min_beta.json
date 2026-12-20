@@ -1,0 +1,44 @@
+[
+  {
+    "name": "I1",
+    "min_beta": 2,
+    "min_beta_d": 94,
+    "cheapest_beta": 20,
+    "cheapest_beta_d": 92
+  },
+  {
+    "name": "I2",
+    "min_beta": 20,
+    "min_beta_d": 124,
+    "cheapest_beta": 20,
+    "cheapest_beta_d": 124
+  },
+  {
+    "name": "I3",
+    "min_beta": 25,
+    "min_beta_d": 134,
+    "cheapest_beta": 25,
+    "cheapest_beta_d": 134
+  },
+  {
+    "name": "I4",
+    "min_beta": 28,
+    "min_beta_d": 166,
+    "cheapest_beta": 28,
+    "cheapest_beta_d": 166
+  },
+  {
+    "name": "I5",
+    "min_beta": 25,
+    "min_beta_d": 158,
+    "cheapest_beta": 25,
+    "cheapest_beta_d": 158
+  },
+  {
+    "name": "I6",
+    "min_beta": 38,
+    "min_beta_d": 199,
+    "cheapest_beta": 38,
+    "cheapest_beta_d": 199
+  }
+]
