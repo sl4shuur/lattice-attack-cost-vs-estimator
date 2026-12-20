@@ -18,15 +18,12 @@ def next_prime(lower: int) -> int:
 def _is_prime(value: int) -> bool:
     if value < 2:
         return False
-    for divisor in range(2, int(sqrt(value)) + 1):
-        if value % divisor == 0:
-            return False
-    return True
+    return all(value % divisor for divisor in range(2, int(sqrt(value)) + 1))
 
 
 @dataclass(frozen=True)
 class LweParams:
-    """One LWE Challenge style instance: q = next_prime(n^2), m = n^2, sigma = alpha*q/sqrt(2*pi)."""
+    """LWE Challenge style instance: q = next_prime(n^2), m = n^2, sigma = alpha*q/sqrt(2*pi)."""
 
     name: str
     n: int
