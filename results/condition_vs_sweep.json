@@ -1,0 +1,177 @@
+[
+  {
+    "name": "I1",
+    "m_sub": 80,
+    "d": 81,
+    "condition_beta": 45,
+    "measured_beta": 27
+  },
+  {
+    "name": "I1",
+    "m_sub": 100,
+    "d": 101,
+    "condition_beta": 2,
+    "measured_beta": 7
+  },
+  {
+    "name": "I1",
+    "m_sub": 120,
+    "d": 121,
+    "condition_beta": 2,
+    "measured_beta": 3
+  },
+  {
+    "name": "I1",
+    "m_sub": 140,
+    "d": 141,
+    "condition_beta": 2,
+    "measured_beta": 5
+  },
+  {
+    "name": "I1",
+    "m_sub": 160,
+    "d": 161,
+    "condition_beta": 5,
+    "measured_beta": 3
+  },
+  {
+    "name": "I2",
+    "m_sub": 80,
+    "d": 81,
+    "condition_beta": null,
+    "measured_beta": 48
+  },
+  {
+    "name": "I2",
+    "m_sub": 100,
+    "d": 101,
+    "condition_beta": 40,
+    "measured_beta": 19
+  },
+  {
+    "name": "I2",
+    "m_sub": 120,
+    "d": 121,
+    "condition_beta": 24,
+    "measured_beta": 7
+  },
+  {
+    "name": "I2",
+    "m_sub": 140,
+    "d": 141,
+    "condition_beta": 20,
+    "measured_beta": 13
+  },
+  {
+    "name": "I2",
+    "m_sub": 160,
+    "d": 161,
+    "condition_beta": 20,
+    "measured_beta": 12
+  },
+  {
+    "name": "I3",
+    "m_sub": 90,
+    "d": 91,
+    "condition_beta": null,
+    "measured_beta": 38
+  },
+  {
+    "name": "I3",
+    "m_sub": 112,
+    "d": 113,
+    "condition_beta": 41,
+    "measured_beta": 15
+  },
+  {
+    "name": "I3",
+    "m_sub": 135,
+    "d": 136,
+    "condition_beta": 25,
+    "measured_beta": 17
+  },
+  {
+    "name": "I3",
+    "m_sub": 157,
+    "d": 158,
+    "condition_beta": 25,
+    "measured_beta": 18
+  },
+  {
+    "name": "I3",
+    "m_sub": 180,
+    "d": 181,
+    "condition_beta": 25,
+    "measured_beta": 13
+  },
+  {
+    "name": "I4",
+    "m_sub": 100,
+    "d": 101,
+    "condition_beta": null,
+    "measured_beta": null
+  },
+  {
+    "name": "I4",
+    "m_sub": 125,
+    "d": 126,
+    "condition_beta": 44,
+    "measured_beta": 15
+  },
+  {
+    "name": "I4",
+    "m_sub": 150,
+    "d": 151,
+    "condition_beta": 33,
+    "measured_beta": 19
+  },
+  {
+    "name": "I4",
+    "m_sub": 175,
+    "d": 176,
+    "condition_beta": 28,
+    "measured_beta": 21
+  },
+  {
+    "name": "I4",
+    "m_sub": 200,
+    "d": 201,
+    "condition_beta": 33,
+    "measured_beta": 18
+  },
+  {
+    "name": "I5",
+    "m_sub": 120,
+    "d": 121,
+    "condition_beta": 58,
+    "measured_beta": 38
+  },
+  {
+    "name": "I5",
+    "m_sub": 150,
+    "d": 151,
+    "condition_beta": 30,
+    "measured_beta": 21
+  },
+  {
+    "name": "I5",
+    "m_sub": 180,
+    "d": 181,
+    "condition_beta": 25,
+    "measured_beta": 15
+  },
+  {
+    "name": "I5",
+    "m_sub": 210,
+    "d": 211,
+    "condition_beta": 25,
+    "measured_beta": 16
+  },
+  {
+    "name": "I5",
+    "m_sub": 240,
+    "d": 241,
+    "condition_beta": 28,
+    "measured_beta": 14
+  }
+]
