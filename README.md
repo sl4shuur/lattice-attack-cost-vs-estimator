@@ -43,6 +43,7 @@ git clone https://github.com/malb/lattice-estimator.git && git -C lattice-estima
 ./scripts/in_sage.sh sage -python scripts/sweep_msub.py      # sweep_msub.json
 ./scripts/in_sage.sh sage -python -m lwebonus.cli I1         # attack/I1.json
 ./scripts/in_sage.sh sage -python scripts/seed_check.py      # seed_check.json
+./scripts/in_sage.sh sage -python scripts/estimator_condition.py  # estimator_min_beta.json, condition_vs_sweep.json
 ./scripts/in_sage.sh sage -python scripts/report.py          # summary.md, summary.png, sweep.png
 ./scripts/in_sage.sh sage -python -m pytest -q
 ```
@@ -87,7 +88,7 @@ The runs use `m_sub = 3n`, because it is as good as `4n` and takes about half th
 | I5 | 60 | 0.005 | 180 | 181 | 19.4 | 40 | 15 | 7.8 |
 | I6 | 65 | 0.005 | 195 | 196 | 24.2 | 40 | 23 | 16.1 |
 
-`estimator beta` is 40 for every instance because 40 is the lowest value `primal_usvp` can return (`estimator/lwe_primal.py:245-252`). Its condition is still defined below that, and [`scripts/estimator_min_beta.py`](scripts/estimator_min_beta.py) evaluates it directly: `beta = 2, 20, 25, 28, 25, 38` ([`results/estimator_min_beta.json`](results/estimator_min_beta.json)). [`NOTE.md`](NOTE.md) compares those with the measurements.
+`estimator beta` is 40 for every instance because 40 is the lowest value `primal_usvp` can return (`estimator/lwe_primal.py:245-252`). Its condition is still defined below that, and [`scripts/estimator_condition.py`](scripts/estimator_condition.py) evaluates it directly: `beta = 2, 20, 25, 28, 25, 38` ([`results/estimator_min_beta.json`](results/estimator_min_beta.json)). [`NOTE.md`](NOTE.md) compares those with the measurements.
 
 ### The estimator's condition at our dimensions
 
