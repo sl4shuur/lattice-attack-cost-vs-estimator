@@ -157,6 +157,7 @@ All six were run a second time into [`results/repeat/`](results/repeat). Every `
 | [`I6_forecast.md`](I6_forecast.md) | the two predictions for `I6`, committed before the attack (tag `i6-forecast`) |
 | [`NOTE.md`](NOTE.md) | the short note: estimator against measurement, and `n = 512` |
 | [`MY_FORECAST.md`](MY_FORECAST.md) | my own forecast for `T1` and `T2`, written last |
+| [`AI_log.md`](AI_log.md) | AI-use log: prompts, what I kept or discarded, and the claims I checked |
 | [`results/summary.md`](results/summary.md) | block size table and residual table |
 | [`results/`](results) | every raw result as JSON, plus the logs |
 

@@ -4,7 +4,7 @@
 
 `LWE.primal_usvp` returned `beta = 40` for all six instances. The attack needed `3, 7, 17, 19, 15, 23`.
 
-The 40 is a floor, not an answer: the search starts at 40 (`estimator/lwe_primal.py:245-252`), so the function cannot return less. It is a correct upper bound and nothing more.
+The 40 is a floor, not an answer: the search starts at 40 (`estimator/lwe_primal.py:245-252`), so the function cannot return less. Within the estimator's heuristic model 40 is a valid answer, but it is not a guaranteed upper bound on what a real attack needs.
 
 The model underneath is still defined below 40, because the root-Hermite factors it uses for `beta <= 40` are a table measured with `fpylll` (`estimator/reduction.py:22-68`). [`scripts/estimator_condition.py`](scripts/estimator_condition.py) evaluates the condition there directly:
 
@@ -19,7 +19,7 @@ The model underneath is still defined below 40, because the root-Hermite factors
 
 On `I3`-`I6` the model asks for 1.5 to 1.7 times the block size the attack needed, on `I2` for 2.9 times, and on `I1` for a little less than it needed. Across the 25 sweep points the picture is the same: too high at 22 of them, median ratio 1.67. So the real answer is "about 1.7 times the block size you need", not the flat 40. The three low points are all `I1`, where the condition returns 2, the bottom of the search range.
 
-Two things keep it coarse. The table has only seven entries below 40, so the answer can take only one of those seven values. And the estimator picks its own `d` (83 to 175) while we use `d = 121 to 196`; that choice alone is worth a factor of 2 to 9.
+Two things keep it coarse. Below 40, `delta(beta)` is a step function with only seven distinct values, so the condition moves in jumps; `beta` itself still enters it through `beta - 1` and `2*beta - d - 1` (`estimator/lwe_primal.py:117-123`), which is why it also returns values such as 24, 33 and 38. And the estimator picks its own `d` (83 to 175) while we use `d = 121 to 196`; that choice alone is worth a factor of 2 to 9.
 
 The rest of the error is close to a constant factor, with scatter I could not explain. None of `d`, `beta`, `beta/d` or `d/n` orders it, and the measured basis profile matches the straight line the condition assumes within a few percent at both ends. Much of it is the single draw per point: at `I2` with `d = 121` the ratio drops from 3.43 to 1.80 on a six-seed mean.
 
