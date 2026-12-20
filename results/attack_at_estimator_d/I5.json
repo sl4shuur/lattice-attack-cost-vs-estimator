@@ -1,0 +1,21 @@
+{
+  "name": "I5",
+  "seed": 4729,
+  "n": 60,
+  "alpha": 0.005,
+  "q": 3607,
+  "m": 3600,
+  "sigma": 7.1949,
+  "tau": 7,
+  "m_sub": 137,
+  "d": 138,
+  "beta": 29,
+  "seconds": 7.59,
+  "residual": {
+    "l2": 432.1886162313857,
+    "linf": 28,
+    "sigma_sqrt_m": 431.6954416223904,
+    "accepted": true,
+    "matches_planted_secret": true
+  }
+}

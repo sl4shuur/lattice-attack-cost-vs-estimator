@@ -1,0 +1,21 @@
+{
+  "name": "I3",
+  "seed": 4729,
+  "n": 45,
+  "alpha": 0.012,
+  "q": 2027,
+  "m": 2025,
+  "sigma": 9.7039,
+  "tau": 10,
+  "m_sub": 114,
+  "d": 115,
+  "beta": 17,
+  "seconds": 2.15,
+  "residual": {
+    "l2": 434.72980114089256,
+    "linf": 38,
+    "sigma_sqrt_m": 436.6742412818003,
+    "accepted": true,
+    "matches_planted_secret": true
+  }
+}

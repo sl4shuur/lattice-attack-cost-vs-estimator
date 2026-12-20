@@ -1,0 +1,25 @@
+I4: beta=  2 d=133 t=     1.2s no
+I4: beta=  3 d=133 t=     1.4s no
+I4: beta=  4 d=133 t=     1.5s no
+I4: beta=  5 d=133 t=     1.6s no
+I4: beta=  6 d=133 t=     1.7s no
+I4: beta=  7 d=133 t=     1.9s no
+I4: beta=  8 d=133 t=     1.9s no
+I4: beta=  9 d=133 t=     2.1s no
+I4: beta= 10 d=133 t=     2.2s no
+I4: beta= 11 d=133 t=     2.4s no
+I4: beta= 12 d=133 t=     2.5s no
+I4: beta= 13 d=133 t=     2.7s no
+I4: beta= 14 d=133 t=     2.8s no
+I4: beta= 15 d=133 t=     3.0s no
+I4: beta= 16 d=133 t=     3.2s no
+I4: beta= 17 d=133 t=     3.4s no
+I4: beta= 18 d=133 t=     3.5s no
+I4: beta= 19 d=133 t=     3.8s no
+I4: beta= 20 d=133 t=     3.9s no
+I4: beta= 21 d=133 t=     4.2s no
+I4: beta= 22 d=133 t=     4.4s no
+I4: beta= 23 d=133 t=     4.7s no
+I4: beta= 24 d=133 t=     4.8s no
+I4: beta= 25 d=133 t=     5.1s solved
+wrote /work/results/attack_at_estimator_d/I4.json
