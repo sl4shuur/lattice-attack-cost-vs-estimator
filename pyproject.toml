@@ -1,0 +1,28 @@
+[project]
+name = "lattice-attack-cost-vs-estimator"
+version = "0.1.0"
+description = "Verified fpylll primal attack on small LWE instances vs. lattice-estimator predictions"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fpylll>=0.6.4",
+    "numpy>=2.0",
+    "matplotlib>=3.9",
+    "pydantic>=2.9",
+    "typer>=0.15",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lwebonus"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
