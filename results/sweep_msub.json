@@ -238,5 +238,15 @@
     "beta": 22,
     "seconds": 11.04,
     "verified": true
+  },
+  {
+    "name": "I5",
+    "n": 60,
+    "alpha": 0.005,
+    "m_sub": 240,
+    "d": 241,
+    "beta": 18,
+    "seconds": 12.18,
+    "verified": true
   }
 ]
