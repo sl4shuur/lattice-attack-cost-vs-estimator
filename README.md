@@ -59,6 +59,35 @@ git clone https://github.com/malb/lattice-estimator.git
 
 [`src/lwebonus/attack.py`](src/lwebonus/attack.py) reduces one basis progressively: LLL first (reported as `beta = 2`), then growing block sizes with `fpylll`'s default strategies. After each step it looks for a basis row whose last entry is `+-tau`, turns it into a candidate secret by solving `A s = b - e mod q`, and checks that secret against all `m` samples.
 
+## Results
+
+![predicted vs. observed block size](results/summary.png)
+
+| inst | n | alpha | m_sub | d | model beta | estimator beta | observed beta | time (s) |
+|---|---|---|---|---|---|---|---|---|
+| I1 | 40 | 0.010 | 120 | 121 | 5.1 | 40 | 3 | 0.8 |
+| I2 | 40 | 0.015 | 120 | 121 | 8.5 | 40 | 7 | 1.2 |
+| I3 | 45 | 0.012 | 135 | 136 | 12.1 | 40 | 17 | 3.4 |
+| I4 | 50 | 0.010 | 150 | 151 | 15.8 | 40 | 19 | 5.5 |
+| I5 | 60 | 0.005 | 180 | 181 | 19.4 | 40 | 15 | 7.8 |
+| I6 | 65 | 0.005 | 195 | 196 | 24.2 | 40 | 23 | 16.1 |
+
+Every secret was checked against all `m` samples and equals the planted one; the residual table is in [`results/summary.md`](results/summary.md), the per-run JSON in [`results/attack/`](results/attack).
+
+The empirical model, fitted on `I1`-`I5` only, is
+
+```
+beta = 5.930 * n/ln(q/sigma) - 37.831
+```
+
+On the hold-out `I6` it predicted `beta = 24` and the attack needed `23`. The prediction was committed in [`I6_forecast.md`](I6_forecast.md) before the run. `lattice-estimator` returned `beta = 40` for all six instances.
+
+Timings are single-threaded, on one core of the container, and include LLL on the generating set.
+
+## Short note
+
+[`NOTE.md`](NOTE.md) compares the estimator with the measurements and asks whether the model may be used at `n = 512`.
+
 ## References
 
 - TU Darmstadt LWE Challenge, section "introduction" - instance shape and `alpha = sigma/q`. <https://www.latticechallenge.org/lwe_challenge/challenge.php>
