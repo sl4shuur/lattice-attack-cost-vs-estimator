@@ -5,12 +5,10 @@ from fpylll import LLL, IntegerMatrix
 
 
 def embedding_generators(matrix: np.ndarray, rhs: np.ndarray, q: int, tau: int) -> np.ndarray:
-    """Generators of the embedding lattice, which has dimension m_sub + 1.
+    """Generators of the embedding lattice (dimension m_sub + 1, Kannan 1987).
 
-    The n + m_sub + 1 rows are the n columns of A, the vectors q*Z^m_sub, and
-    (b | tau); the first n are redundant and LLL removes them. The target vector
-    is (e | tau) with e = b - A s mod+- q, of norm ~ sqrt(sigma^2*m_sub + tau^2).
-    Embedding technique: Kannan, Math. of Operations Research 12(3), 1987.
+    Rows: the n columns of A, the vectors q*Z^m_sub, and (b | tau). The n first
+    rows are redundant. The target is (e | tau), with e = b - A s mod+- q.
     """
     m_sub, n = matrix.shape
     zero_column = np.zeros((n, 1), dtype=np.int64)

@@ -9,10 +9,9 @@ def center(values: np.ndarray, q: int) -> np.ndarray:
 
 
 def solve_mod_prime(matrix: np.ndarray, rhs: np.ndarray, q: int) -> np.ndarray | None:
-    """Solve `matrix @ x = rhs (mod q)` for prime q, or return None if there is no solution.
+    """Solve `matrix @ x = rhs (mod q)` for prime q, or return None if there is none.
 
-    Gauss-Jordan elimination. The system is over-determined, so after eliminating
-    the first `cols` rows the remaining ones are checked for consistency.
+    Gauss-Jordan; the extra rows are then checked for consistency.
     """
     rows, cols = matrix.shape
     work = np.concatenate([matrix % q, (rhs % q).reshape(rows, 1)], axis=1)

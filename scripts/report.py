@@ -1,20 +1,18 @@
 """Build the summary table and the comparison plot from the stored results."""
 
 import json
-import sys
 from pathlib import Path
 
 import matplotlib
 
-matplotlib.use("Agg")
+from lwebonus.model import BetaModel, fit
+from lwebonus.params import ALL_PARAMS, BY_NAME, CALIBRATION, HOLDOUT
+
+matplotlib.use("Agg")  # the container has no display
+
 import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-
-from lwebonus.model import BetaModel, fit  # noqa: E402
-from lwebonus.params import ALL_PARAMS, BY_NAME, CALIBRATION  # noqa: E402
-
 RESULTS = ROOT / "results"
 
 
@@ -103,11 +101,19 @@ def plot(attacks, estimator, model: BetaModel, path: Path) -> None:
     estimated = [estimator[name]["beta"] for name in names]
 
     figure, axes = plt.subplots(figsize=(7, 4.2))
-    axes.plot(names, estimated, "s--", label="lattice-estimator", color="#c44e52")
+    axes.plot(names, estimated, "s--", label="lattice-estimator (40 is its floor)", color="#c44e52")
     axes.plot(names, predicted, "^--", label="empirical model (fit on I1-I5)", color="#dd8452")
     axes.plot(names, observed, "o-", label="observed (fpylll)", color="#4c72b0")
-    axes.axvspan(4.5, 5.5, color="#000000", alpha=0.05)
-    axes.annotate("hold-out", xy=(5, max(estimated) - 2), ha="center", fontsize=9, color="#555555")
+    hold_out = names.index(HOLDOUT.name) if HOLDOUT.name in names else None
+    if hold_out is not None:
+        axes.axvspan(hold_out - 0.5, hold_out + 0.5, color="#000000", alpha=0.05)
+        axes.annotate(
+            "hold-out",
+            xy=(hold_out, max(estimated) - 2),
+            ha="center",
+            fontsize=9,
+            color="#555555",
+        )
     axes.set_xlabel("instance")
     axes.set_ylabel("BKZ block size beta")
     axes.set_title("Predicted vs. observed block size")
@@ -129,9 +135,11 @@ def main() -> None:
     summary = RESULTS / "summary.md"
     summary.write_text(
         "# Summary\n\n"
-        f"Empirical model fitted on I1-I5: "
-        f"beta = {model.slope:.3f} * n/ln(q/sigma) {model.intercept:+.3f}\n\n"
+        f"Empirical model fitted on I1-I5: beta = {model.slope:.3f} * n/ln(q/sigma) "
+        f"- {abs(model.intercept):.3f}\n\n"
         "## Block size\n\n" + table(attacks, estimator, model) + "\n"
+        "`estimator beta` is 40 everywhere because 40 is the lowest value "
+        "`primal_usvp` can return.\n\n"
         "## Verification on all m samples\n\n" + verification_table(attacks)
     )
     plot(attacks, estimator, model, RESULTS / "summary.png")

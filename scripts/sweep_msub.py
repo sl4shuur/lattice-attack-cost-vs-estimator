@@ -1,15 +1,13 @@
 """How the smallest successful beta depends on the number of embedded samples m_sub."""
 
 import json
-import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+from lwebonus.attack import as_record, run
+from lwebonus.instances import generate
+from lwebonus.params import CALIBRATION, SEED
 
-from lwebonus.attack import as_record, run  # noqa: E402
-from lwebonus.instances import generate  # noqa: E402
-from lwebonus.params import CALIBRATION, SEED  # noqa: E402
+ROOT = Path(__file__).resolve().parents[1]
 
 MULTIPLES = (2.0, 2.5, 3.0, 3.5, 4.0)  # m_sub = multiple * n
 OUTPUT = ROOT / "results" / "sweep_msub.json"

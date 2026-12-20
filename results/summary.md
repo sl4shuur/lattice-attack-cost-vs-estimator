@@ -1,6 +1,6 @@
 # Summary
 
-Empirical model fitted on I1-I5: beta = 5.930 * n/ln(q/sigma) -37.831
+Empirical model fitted on I1-I5: beta = 5.930 * n/ln(q/sigma) - 37.831
 
 ## Block size
 
@@ -12,6 +12,8 @@ Empirical model fitted on I1-I5: beta = 5.930 * n/ln(q/sigma) -37.831
 | I4 | 50 | 0.010 | 150 | 151 | 15.8 | 40 | 19 | 5.5 |
 | I5 | 60 | 0.005 | 180 | 181 | 19.4 | 40 | 15 | 7.8 |
 | I6 | 65 | 0.005 | 195 | 196 | 24.2 | 40 | 23 | 16.1 |
+
+`estimator beta` is 40 everywhere because 40 is the lowest value `primal_usvp` can return.
 
 ## Verification on all m samples
 
