@@ -72,6 +72,30 @@ def _row(params, run: dict, prediction: dict, model: BetaModel) -> str:
     return "| " + " | ".join(str(cell) for cell in cells) + " |"
 
 
+VERIFY_COLUMNS = ("inst", "m", "L2 norm of e", "sigma*sqrt(m)", "max abs e_i", "secret matches")
+
+
+def verification_table(attacks: dict[str, dict]) -> str:
+    """Residual of the recovered secret, measured on all m samples."""
+    head = "| " + " | ".join(VERIFY_COLUMNS) + " |"
+    rule = "|" + "---|" * len(VERIFY_COLUMNS)
+    rows = [_verify_row(attacks[params.name]) for params in done(attacks)]
+    return "\n".join([head, rule, *rows]) + "\n"
+
+
+def _verify_row(run: dict) -> str:
+    check = run["residual"]
+    cells = (
+        run["name"],
+        run["m"],
+        f"{check['l2']:.1f}",
+        f"{check['sigma_sqrt_m']:.1f}",
+        check["linf"],
+        "yes" if check["matches_planted_secret"] else "no",
+    )
+    return "| " + " | ".join(str(cell) for cell in cells) + " |"
+
+
 def plot(attacks, estimator, model: BetaModel, path: Path) -> None:
     names = [params.name for params in done(attacks)]
     observed = [attacks[name]["beta"] for name in names]
@@ -104,8 +128,11 @@ def main() -> None:
 
     summary = RESULTS / "summary.md"
     summary.write_text(
-        f"# Summary\n\nEmpirical model: beta = {model.slope:.3f} * n/ln(q/sigma) "
-        f"{model.intercept:+.3f}\n\n" + table(attacks, estimator, model)
+        "# Summary\n\n"
+        f"Empirical model fitted on I1-I5: "
+        f"beta = {model.slope:.3f} * n/ln(q/sigma) {model.intercept:+.3f}\n\n"
+        "## Block size\n\n" + table(attacks, estimator, model) + "\n"
+        "## Verification on all m samples\n\n" + verification_table(attacks)
     )
     plot(attacks, estimator, model, RESULTS / "summary.png")
     (RESULTS / "model.json").write_text(json.dumps(model.as_dict(), indent=2) + "\n")
