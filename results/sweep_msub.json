@@ -1,0 +1,152 @@
+[
+  {
+    "name": "I1",
+    "n": 40,
+    "alpha": 0.01,
+    "m_sub": 80,
+    "d": 81,
+    "beta": 34,
+    "seconds": 1.19,
+    "verified": true
+  },
+  {
+    "name": "I1",
+    "n": 40,
+    "alpha": 0.01,
+    "m_sub": 100,
+    "d": 101,
+    "beta": 12,
+    "seconds": 0.85,
+    "verified": true
+  },
+  {
+    "name": "I1",
+    "n": 40,
+    "alpha": 0.01,
+    "m_sub": 120,
+    "d": 121,
+    "beta": 10,
+    "seconds": 1.08,
+    "verified": true
+  },
+  {
+    "name": "I1",
+    "n": 40,
+    "alpha": 0.01,
+    "m_sub": 140,
+    "d": 141,
+    "beta": 12,
+    "seconds": 1.8,
+    "verified": true
+  },
+  {
+    "name": "I1",
+    "n": 40,
+    "alpha": 0.01,
+    "m_sub": 160,
+    "d": 161,
+    "beta": 16,
+    "seconds": 2.89,
+    "verified": true
+  },
+  {
+    "name": "I2",
+    "n": 40,
+    "alpha": 0.015,
+    "m_sub": 80,
+    "d": 81,
+    "beta": null,
+    "seconds": 34.07,
+    "verified": false
+  },
+  {
+    "name": "I2",
+    "n": 40,
+    "alpha": 0.015,
+    "m_sub": 100,
+    "d": 101,
+    "beta": 26,
+    "seconds": 1.65,
+    "verified": true
+  },
+  {
+    "name": "I2",
+    "n": 40,
+    "alpha": 0.015,
+    "m_sub": 120,
+    "d": 121,
+    "beta": 20,
+    "seconds": 1.85,
+    "verified": true
+  },
+  {
+    "name": "I2",
+    "n": 40,
+    "alpha": 0.015,
+    "m_sub": 140,
+    "d": 141,
+    "beta": 20,
+    "seconds": 2.79,
+    "verified": true
+  },
+  {
+    "name": "I2",
+    "n": 40,
+    "alpha": 0.015,
+    "m_sub": 160,
+    "d": 161,
+    "beta": 26,
+    "seconds": 4.95,
+    "verified": true
+  },
+  {
+    "name": "I3",
+    "n": 45,
+    "alpha": 0.012,
+    "m_sub": 90,
+    "d": 91,
+    "beta": 46,
+    "seconds": 4.91,
+    "verified": true
+  },
+  {
+    "name": "I3",
+    "n": 45,
+    "alpha": 0.012,
+    "m_sub": 112,
+    "d": 113,
+    "beta": 38,
+    "seconds": 3.64,
+    "verified": true
+  },
+  {
+    "name": "I3",
+    "n": 45,
+    "alpha": 0.012,
+    "m_sub": 135,
+    "d": 136,
+    "beta": 26,
+    "seconds": 3.55,
+    "verified": true
+  },
+  {
+    "name": "I3",
+    "n": 45,
+    "alpha": 0.012,
+    "m_sub": 157,
+    "d": 158,
+    "beta": 16,
+    "seconds": 3.19,
+    "verified": true
+  },
+  {
+    "name": "I3",
+    "n": 45,
+    "alpha": 0.012,
+    "m_sub": 180,
+    "d": 181,
+    "beta": 22,
+    "seconds": 6.03,
+    "verified": true
+  }
+]
