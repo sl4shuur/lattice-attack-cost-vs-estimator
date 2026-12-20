@@ -7,35 +7,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from lwebonus.attack import run  # noqa: E402
+from lwebonus.attack import as_record, run  # noqa: E402
 from lwebonus.instances import generate  # noqa: E402
 from lwebonus.params import CALIBRATION, SEED  # noqa: E402
 
 MULTIPLES = (2.0, 2.5, 3.0, 3.5, 4.0)  # m_sub = multiple * n
-MAX_BETA = 60
 OUTPUT = ROOT / "results" / "sweep_msub.json"
 
 
 def main() -> None:
-    rows: list[dict] = []
+    records: list[dict] = []
     for params in CALIBRATION:
         instance = generate(params, SEED)
         for multiple in MULTIPLES:
-            m_sub = min(int(multiple * params.n), params.m)
-            outcome = run(instance, m_sub=m_sub, max_beta=MAX_BETA, step=2)
-            rows.append(
-                {
-                    "name": params.name,
-                    "n": params.n,
-                    "alpha": params.alpha,
-                    "m_sub": m_sub,
-                    "d": outcome.d,
-                    "beta": outcome.beta,
-                    "seconds": round(outcome.seconds, 2),
-                    "verified": bool(outcome.residual and outcome.residual.accepted),
-                }
-            )
-            OUTPUT.write_text(json.dumps(rows, indent=2) + "\n")  # keep partial progress
+            outcome = run(instance, m_sub=int(multiple * params.n), max_beta=60)
+            records.append(as_record(outcome, params, SEED))
+            OUTPUT.write_text(json.dumps(records, indent=2) + "\n")  # keep partial progress
 
 
 if __name__ == "__main__":

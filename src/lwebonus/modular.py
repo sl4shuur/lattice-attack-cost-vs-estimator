@@ -9,38 +9,34 @@ def center(values: np.ndarray, q: int) -> np.ndarray:
 
 
 def solve_mod_prime(matrix: np.ndarray, rhs: np.ndarray, q: int) -> np.ndarray | None:
-    """Solve `matrix @ x = rhs (mod q)` for prime q, or return None if inconsistent.
+    """Solve `matrix @ x = rhs (mod q)` for prime q, or return None if there is no solution.
 
-    Plain Gauss-Jordan elimination; the system is over-determined (rows >= columns),
-    so the remaining rows are checked for consistency at the end.
+    Gauss-Jordan elimination. The system is over-determined, so after eliminating
+    the first `cols` rows the remaining ones are checked for consistency.
     """
     rows, cols = matrix.shape
     work = np.concatenate([matrix % q, (rhs % q).reshape(rows, 1)], axis=1)
-    pivot_rows: list[int] = []
 
     for col in range(cols):
-        pivot = _find_pivot(work, col, len(pivot_rows))
+        pivot = _find_pivot(work, col)
         if pivot is None:
-            return None  # rank < cols: secret is not determined
-        row = len(pivot_rows)
-        work[[row, pivot]] = work[[pivot, row]]
-        work[row] = (work[row] * pow(int(work[row, col]), -1, q)) % q
-        _eliminate_column(work, row, col, q)
-        pivot_rows.append(row)
+            return None  # rank below cols: the solution is not determined
+        work[[col, pivot]] = work[[pivot, col]]
+        work[col] = (work[col] * pow(int(work[col, col]), -1, q)) % q
+        _eliminate_column(work, col, q)
 
-    solution = work[: len(pivot_rows), cols] % q
-    if np.any(work[len(pivot_rows) :, cols] % q):
-        return None  # inconsistent in the unused rows
-    return solution
+    if work[cols:, cols].any():
+        return None  # the unused rows contradict the solution
+    return work[:cols, cols].copy()
 
 
-def _find_pivot(work: np.ndarray, col: int, start_row: int) -> int | None:
-    nonzero = np.nonzero(work[start_row:, col])[0]
-    return None if nonzero.size == 0 else start_row + int(nonzero[0])
+def _find_pivot(work: np.ndarray, col: int) -> int | None:
+    nonzero = np.nonzero(work[col:, col])[0]
+    return None if nonzero.size == 0 else col + int(nonzero[0])
 
 
-def _eliminate_column(work: np.ndarray, pivot_row: int, col: int, q: int) -> None:
+def _eliminate_column(work: np.ndarray, col: int, q: int) -> None:
     factors = work[:, col].copy()
-    factors[pivot_row] = 0
-    work -= np.outer(factors, work[pivot_row])
+    factors[col] = 0
+    work -= np.outer(factors, work[col])
     work %= q

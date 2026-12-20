@@ -4,9 +4,9 @@ import argparse
 import json
 from pathlib import Path
 
-from .attack import AttackOutcome, run
+from .attack import as_record, run
 from .instances import generate
-from .params import BY_NAME, SEED, LweParams
+from .params import BY_NAME, SEED
 
 RESULTS = Path(__file__).resolve().parents[2] / "results"
 ESTIMATOR_FILE = RESULTS / "estimator.json"
@@ -32,32 +32,16 @@ def main(argv: list[str] | None = None) -> None:
 
     path = args.out or RESULTS / "attack" / f"{params.name}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload(outcome, params, args.seed), indent=2) + "\n")
+    path.write_text(json.dumps(as_record(outcome, params, args.seed), indent=2) + "\n")
     print(f"wrote {path}")
 
 
 def estimator_dimension(name: str) -> int:
     """Embedding dimension d predicted by lattice-estimator for this instance."""
+    if not ESTIMATOR_FILE.exists():
+        raise SystemExit(f"{ESTIMATOR_FILE} is missing: run scripts/run_estimator.py first")
     rows = json.loads(ESTIMATOR_FILE.read_text())
     return next(row["d"] for row in rows if row["name"] == name)
-
-
-def payload(outcome: AttackOutcome, params: LweParams, seed: int) -> dict:
-    return {
-        "name": outcome.name,
-        "seed": seed,
-        "n": params.n,
-        "alpha": params.alpha,
-        "q": params.q,
-        "m": params.m,
-        "sigma": round(params.sigma, 4),
-        "tau": params.tau,
-        "m_sub": outcome.m_sub,
-        "d": outcome.d,
-        "beta": outcome.beta,
-        "seconds": round(outcome.seconds, 2),
-        "residual": outcome.residual.as_dict() if outcome.residual else None,
-    }
 
 
 if __name__ == "__main__":

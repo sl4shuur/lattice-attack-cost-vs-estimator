@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from math import pi, sqrt
 
-# Personal seed for instance generation (last four digits of the student ID).
+# Personal seed for instance generation, recorded in the README.
 SEED = 4729
 
 

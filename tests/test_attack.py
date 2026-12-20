@@ -11,7 +11,7 @@ def test_attack_recovers_the_secret_on_a_small_instance():
     instance = generate(SMALL, SEED)
     outcome = run(instance, m_sub=60, max_beta=20, log=lambda _: None)
 
-    assert outcome.solved
+    assert outcome.beta is not None
     assert outcome.d == 61
     assert outcome.residual.matches_planted_secret
     assert outcome.residual.accepted
