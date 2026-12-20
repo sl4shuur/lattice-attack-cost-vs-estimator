@@ -1,6 +1,6 @@
 # My forecast
 
-Written after all the runs, the plots and the analysis. I did not attack `T1` or `T2`, and I did not run `lattice-estimator` on them. Both have `n = 80` and `q = 6421`, and I assume the protocol used on `I1`-`I6`: `m_sub = 3n = 240`, block size growing by 1.
+Written after all the runs, the plots and the analysis. I did not attack `T1` or `T2`, and I did not run `lattice-estimator` on them. Both have `n = 80` and `q = 6421`, and I assume the protocol used on `I1`-`I6`: `m_sub = 3n = 240`, block size growing by 1. Below, `x` is `n/ln(q/sigma)`, the hardness measure my model is built on.
 
 1. `T1` (`alpha = 0.005`, `sigma = 12.81`): I expect `beta` near 38, inside 30 to 50. My line gives 38.5, and `T1` is only 3 units of `x` past the data I fitted. The interval is wide on purpose: over six seeds the same instance moved by 5 to 20 block sizes.
 2. `T1` runtime on a normal laptop: minutes. `I6` took 16 s at `beta = 23` and `d = 196`, and the enumeration cost climbs fast with `beta`.
