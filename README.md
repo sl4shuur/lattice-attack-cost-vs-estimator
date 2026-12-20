@@ -26,26 +26,30 @@ All instances come from one personal seed, `SEED = 4729` (see [`src/lwebonus/par
 
 ### A note on alpha
 
-The challenge page defines `alpha = sigma / q` ([LWE Challenge, "introduction"](https://www.latticechallenge.org/lwe_challenge/challenge.php)). That `sigma` is the Gaussian *width parameter*, not the standard deviation. The two differ by `sqrt(2*pi)`: `lattice-estimator` has `stddevf(sigma) = sigma / sqrt(2*pi)` and `sigmaf(stddev) = sqrt(2*pi) * stddev` ([`estimator/nd.py`](https://github.com/malb/lattice-estimator/blob/master/estimator/nd.py)). So the assignment's `sigma = alpha*q/sqrt(2*pi)` is the standard deviation, and it is passed to `ND.DiscreteGaussian` exactly once.
+The challenge page defines `alpha = sigma / q` ([LWE Challenge, "introduction"](https://www.latticechallenge.org/lwe_challenge/challenge.php)). That `sigma` is the Gaussian *width parameter*, not the standard deviation. The two differ by `sqrt(2*pi)`. `lattice-estimator` has `stddevf(sigma) = sigma / sqrt(2*pi)` and `sigmaf(stddev) = sqrt(2*pi) * stddev` ([`estimator/nd.py`](https://github.com/malb/lattice-estimator/blob/master/estimator/nd.py)). So the assignment's `sigma = alpha*q/sqrt(2*pi)` is already the standard deviation. We pass it to `ND.DiscreteGaussian` as it is and do not divide again.
 
 ## Environment
 
-Everything runs in the official SageMath image, which already ships Sage 10.10, `fpylll` 0.6.4, numpy, matplotlib and pytest. No package is installed locally.
+Everything runs in the official SageMath image. It already has Sage 10.10, `fpylll` 0.6.4, numpy, matplotlib and pytest, so nothing is installed locally.
 
 ```bash
 docker pull sagemath/sagemath:latest
-git clone https://github.com/malb/lattice-estimator.git
+git clone https://github.com/malb/lattice-estimator.git && git -C lattice-estimator checkout 6876cd0
 ```
+
+[`scripts/in_sage.sh`](scripts/in_sage.sh) pins the image by digest, so the tag above only needs to be new enough to contain it.
 
 [`scripts/in_sage.sh`](scripts/in_sage.sh) wraps the `docker run` call and mounts the repo at `/work`:
 
 ```bash
-./scripts/in_sage.sh sage -python scripts/run_estimator.py
-./scripts/in_sage.sh sage -python -m lwebonus.cli I1
+./scripts/in_sage.sh sage -python scripts/run_estimator.py   # estimator.json, kyber512.json
+./scripts/in_sage.sh sage -python scripts/sweep_msub.py      # sweep_msub.json
+./scripts/in_sage.sh sage -python -m lwebonus.cli I1         # attack/I1.json
+./scripts/in_sage.sh sage -python scripts/report.py          # summary.md, summary.png
 ./scripts/in_sage.sh sage -python -m pytest -q
 ```
 
-`lattice-estimator` is pinned at commit `6876cd0` (2026-12-17).
+The logs under [`results/logs/`](results/logs) are the stdout of those commands.
 
 ## Attack
 
@@ -76,7 +80,9 @@ The runs use `m_sub = 3n`, because it is as good as `4n` and takes about half th
 | I5 | 60 | 0.005 | 180 | 181 | 19.4 | 40 | 15 | 7.8 |
 | I6 | 65 | 0.005 | 195 | 196 | 24.2 | 40 | 23 | 16.1 |
 
-Every secret was checked against all `m` samples and equals the planted one; the residual table is in [`results/summary.md`](results/summary.md), the per-run JSON in [`results/attack/`](results/attack).
+`estimator beta` is 40 for every instance because 40 is the lowest value `primal_usvp` can return (`estimator/lwe_primal.py:245-252`).
+
+Every secret was checked against all `m` samples and equals the planted one. The residual table is in [`results/summary.md`](results/summary.md) and the per-run JSON in [`results/attack/`](results/attack).
 
 The empirical model, fitted on `I1`-`I5` only, is
 
@@ -84,7 +90,9 @@ The empirical model, fitted on `I1`-`I5` only, is
 beta = 5.930 * n/ln(q/sigma) - 37.831
 ```
 
-On the hold-out `I6` it predicted `beta = 24` and the attack needed `23`. The prediction was committed in [`I6_forecast.md`](I6_forecast.md) before the run. `lattice-estimator` returned `beta = 40` for all six instances.
+On the hold-out `I6` it predicted `beta = 24` and the attack needed `23`. The prediction was committed in [`I6_forecast.md`](I6_forecast.md) before the run, at the tag `i6-forecast`.
+
+The table above uses `m_sub = 3n`, which is our choice and not the estimator's. The attack was also run at the estimator's own `d` ([`results/attack_at_estimator_d/`](results/attack_at_estimator_d)); there it needs `beta = 23, 22, 17, 25, 29, 21`, so at the same dimension the estimator is 1.4 to 2.4 times too high.
 
 Timings are single-threaded, on one core of the container, and include LLL on the generating set. Re-running all six gives the same `beta` and the same residual norms, so the numbers above are reproducible.
 
