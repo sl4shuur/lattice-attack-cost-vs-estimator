@@ -1,3 +1,6 @@
-46 of 46 seeds solved
-median 13.0, sd 4.3, min 7, max 27
-within +-5 of the median: 37/46 (80%)
+m_sub=120: 46 of 46 seeds solved below beta 60
+  median 13.0, sd 4.3, min 7, max 27
+  within +-5 of the median: 37/46
+m_sub=80: 5 of 10 seeds solved below beta 60
+  median 48, sd 6.4, min 41, max 58
+  within +-5 of the median: 3/5
