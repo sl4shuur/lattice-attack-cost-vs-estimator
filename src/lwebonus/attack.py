@@ -19,7 +19,6 @@ BKZ_MAX_LOOPS = 8  # BKZ 2.0 style: a few tours per block size, with auto-abort
 # Rows longer than this cannot be (e | tau), so they are not worth a linear solve.
 # The margin is generous because ||e|| over only m_sub samples still varies by a few percent.
 CANDIDATE_FACTOR = 1.5
-M_SUB_MULTIPLE = 3  # m_sub = 3n gave the smallest beta in the sweep (see README)
 
 
 @dataclass(frozen=True)

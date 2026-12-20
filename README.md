@@ -53,7 +53,11 @@ git clone https://github.com/malb/lattice-estimator.git
 
 ### Choosing m_sub
 
-`m_sub` is free, so it was measured instead of guessed. [`scripts/sweep_msub.py`](scripts/sweep_msub.py) runs the attack on `I1`-`I5` with `m_sub = 2n, 2.5n, 3n, 3.5n, 4n` ([`results/sweep_msub.json`](results/sweep_msub.json)). The smallest `beta` sits near `m_sub = 3n`, and the curve is flat between `2.5n` and `3.5n`. At `2n` the attack gets much harder, and on `I2` and `I4` it does not finish below `beta = 60`. The attack runs therefore use the fixed rule `m_sub = 3n`, chosen on `I1`-`I5` and applied unchanged to `I6`.
+`m_sub` is free, so it was measured. [`scripts/sweep_msub.py`](scripts/sweep_msub.py) runs the attack on `I1`-`I5` with `m_sub = 2n, 2.5n, 3n, 3.5n, 4n` ([`results/sweep_msub.json`](results/sweep_msub.json)).
+
+`2n` is clearly bad: `I4` does not finish below `beta = 60`, and the others need `beta = 27 .. 48`. From `2.5n` up the picture is flat. Adding the five block sizes per column gives 77 for `2.5n`, 61 for `3n`, 73 for `3.5n` and 60 for `4n`, so `3n` and `4n` are about equal and no column wins everywhere. Inside that range a single run moves by about `+-5`, which is the noise on one measurement.
+
+The runs use `m_sub = 3n`, because it is as good as `4n` and takes about half the time. The rule was fixed on `I1`-`I5` and used unchanged on `I6`.
 
 ### Progressive reduction
 
