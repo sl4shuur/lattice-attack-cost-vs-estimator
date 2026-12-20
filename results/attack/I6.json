@@ -1,0 +1,21 @@
+{
+  "name": "I6",
+  "seed": 4729,
+  "n": 65,
+  "alpha": 0.005,
+  "q": 4229,
+  "m": 4225,
+  "sigma": 8.4356,
+  "tau": 8,
+  "m_sub": 195,
+  "d": 196,
+  "beta": 23,
+  "seconds": 16.14,
+  "residual": {
+    "l2": 540.5626698172932,
+    "linf": 31,
+    "sigma_sqrt_m": 548.3162437407391,
+    "accepted": true,
+    "matches_planted_secret": true
+  }
+}

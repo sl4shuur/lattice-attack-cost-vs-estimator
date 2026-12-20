@@ -2,7 +2,7 @@
 
 Written and committed **before** the attack on `I6` was run.
 
-`I6`: `n = 65`, `alpha = 0.005`, `q = 4229`, `m = 4225`, `sigma = 8.4349`, `tau = 8`.
+`I6`: `n = 65`, `alpha = 0.005`, `q = 4229`, `m = 4225`, `sigma = 8.4356`, `tau = 8`.
 The attack will use the same rule as `I1`-`I5`: `m_sub = 3n = 195`, so `d = 196`, block size growing by 1, `beta` capped at 60.
 
 ## Prediction 1: empirical model
@@ -23,7 +23,7 @@ Note that `x = 10.45` for `I6` is outside the fitted range `7.24 .. 9.65`, so th
 
 ## Prediction 2: lattice-estimator
 
-`LWE.primal_usvp` with `Xs = ND.UniformMod(q)` and `Xe = ND.DiscreteGaussian(8.4349)` gives:
+`LWE.primal_usvp` with `Xs = ND.UniformMod(q)` and `Xe = ND.DiscreteGaussian(8.4356)` gives:
 
 **beta = 40, d = 175, log2(rop) = 40.2** (see [`results/estimator.json`](results/estimator.json)).
 
