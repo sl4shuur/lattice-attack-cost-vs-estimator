@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "lattice-estimator"))
 
 from estimator import LWE, ND, schemes  # noqa: E402
 
-from lwebonus.params import ALL_PARAMS  # noqa: E402
+from lwebonus.params import ALL_PARAMS, LweParams  # noqa: E402
 
 OUTPUT = ROOT / "results" / "estimator.json"
 KYBER_OUTPUT = ROOT / "results" / "kyber512.json"
@@ -26,7 +26,7 @@ def cost_fields(cost) -> dict:
     }
 
 
-def predict(params) -> dict:
+def predict(params: LweParams) -> dict:
     """Secret is uniform mod q, error is a discrete Gaussian with stddev alpha*q/sqrt(2*pi)."""
     lwe = LWE.Parameters(
         n=params.n,

@@ -9,7 +9,7 @@ def center(values: np.ndarray, q: int) -> np.ndarray:
 
 
 def solve_mod_prime(matrix: np.ndarray, rhs: np.ndarray, q: int) -> np.ndarray | None:
-    """Solve `matrix @ x = rhs (mod q)` for prime q, or return None if there is none.
+    """Solve `matrix @ x = rhs (mod q)` for prime q, or return None if the solution is not unique.
 
     Gauss-Jordan; the extra rows are then checked for consistency.
     """

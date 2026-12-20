@@ -16,14 +16,16 @@ from estimator import LWE, ND  # noqa: E402
 from estimator.lwe_parameters import LWEParameters  # noqa: E402
 from sage.all import oo  # noqa: E402
 
-from lwebonus.params import ALL_PARAMS, CALIBRATION  # noqa: E402
+from lwebonus.params import ALL_PARAMS, CALIBRATION, LweParams  # noqa: E402
 
 MIN_BETA_OUTPUT = ROOT / "results" / "estimator_min_beta.json"
 SWEEP_OUTPUT = ROOT / "results" / "condition_vs_sweep.json"
 BETA_RANGE = range(2, 121)  # wide enough that no sweep point comes back empty
+# tau = round(sigma) everywhere, the value the attack embeds; the estimator's default is
+# the plain stddev, and both give the same answer on these instances.
 
 
-def normalized(params) -> tuple[LWEParameters, int]:
+def normalized(params: LweParams) -> tuple[LWEParameters, int]:
     """Same preparation primal_usvp does: normal form, plus n extra samples if the secret fits."""
     lwe = LWEParameters.normalize(
         LWE.Parameters(
@@ -48,7 +50,7 @@ def smallest_feasible_beta(lwe: LWEParameters, samples: int, tau: int, d: int | 
     return None
 
 
-def against_sweep(params) -> list[dict]:
+def against_sweep(params: LweParams) -> list[dict]:
     """The condition at the exact dimensions the m_sub sweep used."""
     lwe, samples = normalized(params)
     rows = []
@@ -67,24 +69,14 @@ def against_sweep(params) -> list[dict]:
     return rows
 
 
-def scan(params) -> dict:
-    """Smallest feasible beta, and the beta its cost model likes best."""
+def scan(params: LweParams) -> dict:
+    """Smallest feasible beta when the estimator is free to pick d as well."""
     lwe, samples = normalized(params)
-    feasible = []
     for beta in BETA_RANGE:
-        cost = LWE.primal_usvp.cost_gsa(beta=beta, params=lwe, m=samples)
+        cost = LWE.primal_usvp.cost_gsa(beta=beta, params=lwe, m=samples, tau=params.tau)
         if cost["rop"] != oo:
-            feasible.append((beta, int(cost["d"]), float(cost["rop"])))
-
-    smallest = feasible[0]
-    cheapest = min(feasible, key=lambda item: item[2])
-    return {
-        "name": params.name,
-        "min_beta": smallest[0],
-        "min_beta_d": smallest[1],
-        "cheapest_beta": cheapest[0],
-        "cheapest_beta_d": cheapest[1],
-    }
+            return {"name": params.name, "min_beta": beta, "min_beta_d": int(cost["d"])}
+    return {"name": params.name, "min_beta": None, "min_beta_d": None}
 
 
 def main() -> None:
@@ -95,7 +87,6 @@ def main() -> None:
     for row in rows:
         print(
             f"{row['name']}  smallest feasible beta={row['min_beta']:3d} (d={row['min_beta_d']:4d})"
-            f"   cheapest beta={row['cheapest_beta']:3d} (d={row['cheapest_beta_d']:4d})"
         )
     print()
     for row in paired:
