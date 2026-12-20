@@ -4,20 +4,17 @@ import argparse
 import json
 from pathlib import Path
 
-from .attack import as_record, run
+from .attack import M_SUB_MULTIPLE, as_record, run
 from .instances import generate
 from .params import BY_NAME, SEED
 
 RESULTS = Path(__file__).resolve().parents[2] / "results"
-ESTIMATOR_FILE = RESULTS / "estimator.json"
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("name", choices=sorted(BY_NAME), help="instance to attack")
-    parser.add_argument(
-        "--m-sub", type=int, default=None, help="samples to embed (default: estimator d - 1)"
-    )
+    parser.add_argument("--m-sub", type=int, default=None, help="samples to embed (default: 3n)")
     parser.add_argument("--max-beta", type=int, default=60)
     parser.add_argument("--step", type=int, default=2)
     parser.add_argument("--seed", type=int, default=SEED)
@@ -26,7 +23,7 @@ def main(argv: list[str] | None = None) -> None:
 
     params = BY_NAME[args.name]
     instance = generate(params, args.seed)
-    m_sub = args.m_sub if args.m_sub is not None else estimator_dimension(params.name) - 1
+    m_sub = args.m_sub if args.m_sub is not None else M_SUB_MULTIPLE * params.n
 
     outcome = run(instance, m_sub=m_sub, max_beta=args.max_beta, step=args.step)
 
@@ -34,14 +31,6 @@ def main(argv: list[str] | None = None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(as_record(outcome, params, args.seed), indent=2) + "\n")
     print(f"wrote {path}")
-
-
-def estimator_dimension(name: str) -> int:
-    """Embedding dimension d predicted by lattice-estimator for this instance."""
-    if not ESTIMATOR_FILE.exists():
-        raise SystemExit(f"{ESTIMATOR_FILE} is missing: run scripts/run_estimator.py first")
-    rows = json.loads(ESTIMATOR_FILE.read_text())
-    return next(row["d"] for row in rows if row["name"] == name)
 
 
 if __name__ == "__main__":
