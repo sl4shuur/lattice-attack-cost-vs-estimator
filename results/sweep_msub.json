@@ -198,5 +198,45 @@
     "beta": 24,
     "seconds": 9.15,
     "verified": true
+  },
+  {
+    "name": "I5",
+    "n": 60,
+    "alpha": 0.005,
+    "m_sub": 120,
+    "d": 121,
+    "beta": 50,
+    "seconds": 22.3,
+    "verified": true
+  },
+  {
+    "name": "I5",
+    "n": 60,
+    "alpha": 0.005,
+    "m_sub": 150,
+    "d": 151,
+    "beta": 20,
+    "seconds": 4.55,
+    "verified": true
+  },
+  {
+    "name": "I5",
+    "n": 60,
+    "alpha": 0.005,
+    "m_sub": 180,
+    "d": 181,
+    "beta": 20,
+    "seconds": 7.04,
+    "verified": true
+  },
+  {
+    "name": "I5",
+    "n": 60,
+    "alpha": 0.005,
+    "m_sub": 210,
+    "d": 211,
+    "beta": 22,
+    "seconds": 11.03,
+    "verified": true
   }
 ]
