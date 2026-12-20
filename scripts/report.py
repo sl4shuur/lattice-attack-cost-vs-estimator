@@ -51,7 +51,8 @@ def table(attacks, estimator, model: BetaModel) -> str:
     head = "| " + " | ".join(COLUMNS) + " |"
     rule = "|" + "---|" * len(COLUMNS)
     rows = [
-        _row(params, attacks[params.name], estimator[params.name], model) for params in ALL_PARAMS
+        _row(params, attacks[params.name], estimator[params.name], model)
+        for params in done(attacks)
     ]
     return "\n".join([head, rule, *rows]) + "\n"
 
@@ -72,7 +73,7 @@ def _row(params, run: dict, prediction: dict, model: BetaModel) -> str:
 
 
 def plot(attacks, estimator, model: BetaModel, path: Path) -> None:
-    names = [params.name for params in ALL_PARAMS]
+    names = [params.name for params in done(attacks)]
     observed = [attacks[name]["beta"] for name in names]
     predicted = [model.predict(BY_NAME[name]) for name in names]
     estimated = [estimator[name]["beta"] for name in names]
@@ -90,6 +91,11 @@ def plot(attacks, estimator, model: BetaModel, path: Path) -> None:
     axes.legend(frameon=False)
     figure.tight_layout()
     figure.savefig(path, dpi=150)
+
+
+def done(attacks: dict[str, dict]) -> list:
+    """Instances that already have an attack result, in assignment order."""
+    return [params for params in ALL_PARAMS if params.name in attacks]
 
 
 def main() -> None:
