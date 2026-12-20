@@ -7,7 +7,7 @@ from statistics import mean
 import matplotlib
 
 from lwebonus.model import BetaModel, fit
-from lwebonus.params import ALL_PARAMS, BY_NAME, CALIBRATION, HOLDOUT, SEED
+from lwebonus.params import ALL_PARAMS, BY_NAME, CALIBRATION, HOLDOUT, SEED, LweParams
 
 matplotlib.use("Agg")  # the container has no display
 
@@ -57,17 +57,19 @@ VERIFY_COLUMNS = ("inst", "m", "L2 norm of e", "sigma*sqrt(m)", "max abs e_i", "
 def block_size_table(attacks: dict, estimator: dict, model: BetaModel) -> str:
     rows = [
         _block_size_cells(params, attacks[params.name], estimator[params.name], model)
-        for params in done(attacks)
+        for params in with_results(attacks)
     ]
     return markdown_table(BLOCK_SIZE_COLUMNS, rows)
 
 
 def verification_table(attacks: dict[str, dict]) -> str:
     """Residual of the recovered secret, measured on all m samples."""
-    return markdown_table(VERIFY_COLUMNS, [_verify_cells(attacks[p.name]) for p in done(attacks)])
+    return markdown_table(
+        VERIFY_COLUMNS, [_verify_cells(attacks[p.name]) for p in with_results(attacks)]
+    )
 
 
-def _block_size_cells(params, run: dict, prediction: dict, model: BetaModel) -> tuple:
+def _block_size_cells(params: LweParams, run: dict, prediction: dict, model: BetaModel) -> tuple:
     return (
         params.name,
         params.n,
@@ -93,8 +95,8 @@ def _verify_cells(run: dict) -> tuple:
     )
 
 
-def plot(attacks, estimator, model: BetaModel, path: Path) -> None:
-    names = [params.name for params in done(attacks)]
+def plot(attacks: dict, estimator: dict, model: BetaModel, path: Path) -> None:
+    names = [params.name for params in with_results(attacks)]
     observed = [attacks[name]["beta"] for name in names]
     predicted = [model.predict(BY_NAME[name]) for name in names]
     estimated = [estimator[name]["beta"] for name in names]
@@ -122,7 +124,7 @@ def plot(attacks, estimator, model: BetaModel, path: Path) -> None:
     figure.savefig(path, dpi=150)
 
 
-def done(attacks: dict[str, dict]) -> list:
+def with_results(attacks: dict[str, dict]) -> list[LweParams]:
     """Instances that already have an attack result, in assignment order."""
     return [params for params in ALL_PARAMS if params.name in attacks]
 
@@ -163,8 +165,9 @@ def betas_per_seed(attacks: dict[str, dict]) -> dict[str, list[int]]:
 
 def seed_table(attacks: dict[str, dict], model: BetaModel) -> str:
     rows = []
-    for params in done(attacks):
-        betas = betas_per_seed(attacks)[params.name]
+    per_instance = betas_per_seed(attacks)
+    for params in with_results(attacks):
+        betas = per_instance[params.name]
         rows.append(
             (
                 params.name,
@@ -182,7 +185,7 @@ def seed_errors(attacks: dict[str, dict], model: BetaModel) -> tuple[float, floa
     """Rms error of the model against the main run and against the mean over seeds."""
     per_instance = betas_per_seed(attacks)
     single, averaged = [], []
-    for params in done(attacks):
+    for params in with_results(attacks):
         betas = per_instance[params.name]
         single.append(betas[0] - model.predict(params))
         averaged.append(mean(betas) - model.predict(params))
