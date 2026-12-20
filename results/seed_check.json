@@ -1,0 +1,254 @@
+[
+  {
+    "name": "I1",
+    "seed": 4730,
+    "n": 40,
+    "alpha": 0.01,
+    "q": 1601,
+    "m": 1600,
+    "sigma": 6.3871,
+    "tau": 6,
+    "m_sub": 120,
+    "d": 121,
+    "beta": 7,
+    "seconds": 1.21,
+    "residual": {
+      "l2": 246.03251817595168,
+      "linf": 21,
+      "sigma_sqrt_m": 255.48263636907757,
+      "accepted": true,
+      "matches_planted_secret": true
+    }
+  },
+  {
+    "name": "I2",
+    "seed": 4730,
+    "n": 40,
+    "alpha": 0.015,
+    "q": 1601,
+    "m": 1600,
+    "sigma": 9.5806,
+    "tau": 10,
+    "m_sub": 120,
+    "d": 121,
+    "beta": 13,
+    "seconds": 1.83,
+    "residual": {
+      "l2": 383.1761996784247,
+      "linf": 33,
+      "sigma_sqrt_m": 383.2239545536163,
+      "accepted": true,
+      "matches_planted_secret": true
+    }
+  },
+  {
+    "name": "I3",
+    "seed": 4730,
+    "n": 45,
+    "alpha": 0.012,
+    "q": 2027,
+    "m": 2025,
+    "sigma": 9.7039,
+    "tau": 10,
+    "m_sub": 135,
+    "d": 136,
+    "beta": 13,
+    "seconds": 2.69,
+    "residual": {
+      "l2": 427.346463656832,
+      "linf": 36,
+      "sigma_sqrt_m": 436.6742412818003,
+      "accepted": true,
+      "matches_planted_secret": true
+    }
+  },
+  {
+    "name": "I4",
+    "seed": 4730,
+    "n": 50,
+    "alpha": 0.01,
+    "q": 2503,
+    "m": 2500,
+    "sigma": 9.9855,
+    "tau": 10,
+    "m_sub": 150,
+    "d": 151,
+    "beta": 15,
+    "seconds": 4.26,
+    "residual": {
+      "l2": 498.1816937624264,
+      "linf": 31,
+      "sigma_sqrt_m": 499.27626392239307,
+      "accepted": true,
+      "matches_planted_secret": true
+    }
+  },
+  {
+    "name": "I5",
+    "seed": 4730,
+    "n": 60,
+    "alpha": 0.005,
+    "q": 3607,
+    "m": 3600,
+    "sigma": 7.1949,
+    "tau": 7,
+    "m_sub": 180,
+    "d": 181,
+    "beta": 21,
+    "seconds": 11.1,
+    "residual": {
+      "l2": 436.5787443291302,
+      "linf": 28,
+      "sigma_sqrt_m": 431.6954416223904,
+      "accepted": true,
+      "matches_planted_secret": true
+    }
+  },
+  {
+    "name": "I6",
+    "seed": 4730,
+    "n": 65,
+    "alpha": 0.005,
+    "q": 4229,
+    "m": 4225,
+    "sigma": 8.4356,
+    "tau": 8,
+    "m_sub": 195,
+    "d": 196,
+    "beta": 22,
+    "seconds": 14.85,
+    "residual": {
+      "l2": 544.8935675891211,
+      "linf": 32,
+      "sigma_sqrt_m": 548.3162437407391,
+      "accepted": true,
+      "matches_planted_secret": true
+    }
+  },
+  {
+    "name": "I1",
+    "seed": 4731,
+    "n": 40,
+    "alpha": 0.01,
+    "q": 1601,
+    "m": 1600,
+    "sigma": 6.3871,
+    "tau": 6,
+    "m_sub": 120,
+    "d": 121,
+    "beta": 5,
+    "seconds": 1.02,
+    "residual": {
+      "l2": 255.27240352219823,
+      "linf": 23,
+      "sigma_sqrt_m": 255.48263636907757,
+      "accepted": true,
+      "matches_planted_secret": true
+    }
+  },
+  {
+    "name": "I2",
+    "seed": 4731,
+    "n": 40,
+    "alpha": 0.015,
+    "q": 1601,
+    "m": 1600,
+    "sigma": 9.5806,
+    "tau": 10,
+    "m_sub": 120,
+    "d": 121,
+    "beta": 11,
+    "seconds": 1.62,
+    "residual": {
+      "l2": 384.97012871130664,
+      "linf": 35,
+      "sigma_sqrt_m": 383.2239545536163,
+      "accepted": true,
+      "matches_planted_secret": true
+    }
+  },
+  {
+    "name": "I3",
+    "seed": 4731,
+    "n": 45,
+    "alpha": 0.012,
+    "q": 2027,
+    "m": 2025,
+    "sigma": 9.7039,
+    "tau": 10,
+    "m_sub": 135,
+    "d": 136,
+    "beta": 11,
+    "seconds": 2.33,
+    "residual": {
+      "l2": 435.03333205629195,
+      "linf": 33,
+      "sigma_sqrt_m": 436.6742412818003,
+      "accepted": true,
+      "matches_planted_secret": true
+    }
+  },
+  {
+    "name": "I4",
+    "seed": 4731,
+    "n": 50,
+    "alpha": 0.01,
+    "q": 2503,
+    "m": 2500,
+    "sigma": 9.9855,
+    "tau": 10,
+    "m_sub": 150,
+    "d": 151,
+    "beta": 29,
+    "seconds": 9.17,
+    "residual": {
+      "l2": 500.6655570338347,
+      "linf": 34,
+      "sigma_sqrt_m": 499.27626392239307,
+      "accepted": true,
+      "matches_planted_secret": true
+    }
+  },
+  {
+    "name": "I5",
+    "seed": 4731,
+    "n": 60,
+    "alpha": 0.005,
+    "q": 3607,
+    "m": 3600,
+    "sigma": 7.1949,
+    "tau": 7,
+    "m_sub": 180,
+    "d": 181,
+    "beta": 17,
+    "seconds": 8.81,
+    "residual": {
+      "l2": 421.72147206420493,
+      "linf": 26,
+      "sigma_sqrt_m": 431.6954416223904,
+      "accepted": true,
+      "matches_planted_secret": true
+    }
+  },
+  {
+    "name": "I6",
+    "seed": 4731,
+    "n": 65,
+    "alpha": 0.005,
+    "q": 4229,
+    "m": 4225,
+    "sigma": 8.4356,
+    "tau": 8,
+    "m_sub": 195,
+    "d": 196,
+    "beta": 28,
+    "seconds": 19.72,
+    "residual": {
+      "l2": 547.2220755780966,
+      "linf": 33,
+      "sigma_sqrt_m": 548.3162437407391,
+      "accepted": true,
+      "matches_planted_secret": true
+    }
+  }
+]

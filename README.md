@@ -92,6 +92,14 @@ On the hold-out `I6` it predicted `beta = 24` and the attack needed `23`. The pr
 
 The table above uses `m_sub = 3n`, which is our choice and not the estimator's. The attack was also run at the estimator's own `d` ([`results/attack_at_estimator_d/`](results/attack_at_estimator_d)); there it needs `beta = 23, 22, 17, 25, 29, 21`, so at the same dimension the estimator is 1.4 to 2.4 times too high.
 
+### Noise from the seed
+
+Each row above is one draw. [`scripts/seed_check.py`](scripts/seed_check.py) repeats all six with two more seeds ([`results/seed_check.json`](results/seed_check.json)), and `beta` moves a lot: `I1` 3-7, `I2` 7-13, `I3` 11-17, `I4` 15-29, `I5` 15-21, `I6` 22-28.
+
+The model follows the average better than any single run. Over the six instances its rms error is 3.19 against the seed 4729 run and 2.43 against the mean of three seeds. For `I6` the model says 24.2 and the three seeds average 24.3. So a single measured `beta` should be read as `+-5`, and the model is about as accurate as that noise allows.
+
+### Timings
+
 Timings are single-threaded, on one core of the container, and include LLL on the generating set. Re-running all six gives the same `beta` and the same residual norms, so the numbers above are reproducible.
 
 ## Short note

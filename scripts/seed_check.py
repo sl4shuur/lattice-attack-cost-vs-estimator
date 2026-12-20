@@ -1,0 +1,26 @@
+"""Spread of the observed beta over several instance seeds, at the usual m_sub = 3n."""
+
+import json
+from pathlib import Path
+
+from lwebonus.attack import as_record, run
+from lwebonus.instances import generate
+from lwebonus.params import ALL_PARAMS, SEED
+
+ROOT = Path(__file__).resolve().parents[1]
+
+EXTRA_SEEDS = (SEED + 1, SEED + 2)
+OUTPUT = ROOT / "results" / "seed_check.json"
+
+
+def main() -> None:
+    records: list[dict] = []
+    for seed in EXTRA_SEEDS:
+        for params in ALL_PARAMS:
+            outcome = run(generate(params, seed), m_sub=3 * params.n, max_beta=60)
+            records.append(as_record(outcome, params, seed))
+            OUTPUT.write_text(json.dumps(records, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()
