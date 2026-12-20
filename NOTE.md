@@ -4,13 +4,24 @@
 
 `LWE.primal_usvp` returned `beta = 40` for all six instances. The attack needed `3, 7, 17, 19, 15, 23`.
 
-The 40 is a floor, not an answer. In the GSA branch of `primal_usvp` the search over block sizes starts at 40 (`estimator/lwe_primal.py:245-252`, at commit `6876cd0`), so the function cannot return less. Its output here only means "40 or less", and that is true for all six. The tool is made for real scheme sizes, where its cost model (`RC.MATZOV` by default) describes sieving. Our instances are far below that range, so it says nothing useful there.
+The 40 is a floor, not an answer. The search over block sizes starts at 40 (`estimator/lwe_primal.py:245-252`), so the function cannot return less. As an upper bound it is correct, but it carries no information here.
 
-Part of the gap is our own choice, not the estimator's. It picks `d` together with its `beta`, and returned `d = 83 .. 175`. We ran at `m_sub = 3n`, so `d = 121 .. 196`. To compare at the same dimension we also ran the attack at the estimator's `d` ([`results/attack_at_estimator_d/`](results/attack_at_estimator_d)): there the measured block sizes are `23, 22, 17, 25, 29, 21`. So the reported 40 is 1.4 to 2.4 times the block size really needed at its own `d`. Using more samples explains most of the rest: at `m_sub = 3n` four instances get easier (`I1`, `I2`, `I4`, `I5`), `I3` stays at 17, and `I6` even goes up from 21 to 23.
+The model underneath is still defined below 40. The root-Hermite factors it uses for `beta <= 40` are a measured table taken from real `fpylll` runs (`estimator/reduction.py:59-66`), so the uSVP condition can simply be evaluated there. [`scripts/estimator_min_beta.py`](scripts/estimator_min_beta.py) does that:
 
-So the required `beta` is not a property of the instance alone. It also depends on how many samples you embed, and with `m = n^2` available there is a lot of choice.
+| inst | reported by primal_usvp | smallest beta its condition allows | measured at `m_sub = 3n` | measured at the estimator's `d` |
+|---|---|---|---|---|
+| I1 | 40 | 2 | 3 | 23 |
+| I2 | 40 | 20 | 7 | 22 |
+| I3 | 40 | 25 | 17 | 17 |
+| I4 | 40 | 28 | 19 | 25 |
+| I5 | 40 | 25 | 15 | 29 |
+| I6 | 40 | 38 | 23 | 21 |
 
-For an engineer: use `lattice-estimator` to choose parameters for a real scheme. Do not use it to guess how long a small lab instance will take. Measure that instead.
+So the model itself is 1.5 to 1.7 times high on `I3`-`I6`, 2.9 times high on `I2`, and slightly low on `I1`. That is a real answer, and it is much closer than the flat 40. Two things keep it coarse. The table of root-Hermite factors has only eight entries below 40, so the answer lands on its steps. And the estimator chooses its own `d` (83 to 175) while we use `m_sub = 3n` (`d` = 121 to 196), which is worth a factor of 2 to 9 on its own.
+
+Nothing here is a bug. The floor is a design choice: the cost models the estimator reports (`RC.MATZOV` by default) describe sieving, which means nothing at `beta < 40`. The tool answers "how expensive", not "which block size will my laptop need".
+
+For an engineer: use `lattice-estimator` to choose parameters for a real scheme. For a small instance, measure, and if you want a number from the estimator anyway, read its condition directly instead of its reported block size.
 
 ## (b) Can we put `n = 512` into the empirical model?
 
