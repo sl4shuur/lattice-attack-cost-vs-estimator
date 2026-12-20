@@ -66,7 +66,7 @@ The runs in [`results/attack_at_estimator_d/`](results/attack_at_estimator_d) an
 
 ![block size against m_sub](results/sweep.png)
 
-`2n` is clearly bad: `I4` is not solved up to the cap `beta = 60`, and the others need `beta = 27 .. 48`. From `2.5n` up the picture is flat. Adding the five block sizes per column gives 77 for `2.5n`, 61 for `3n`, 73 for `3.5n` and 60 for `4n`, so neither `3n` nor `4n` is better on every instance. Inside that range a single run moves by about `+-5`, which is the size of the measurement noise.
+`2n` is clearly bad: `I4` is not solved up to the cap `beta = 60`, and the others need `beta = 27 .. 48`. That failure is not an artefact of the cap: the estimator's own condition also has no solution below 60 at that dimension (see below). From `2.5n` up the picture is flat. Adding the five block sizes per column gives 77 for `2.5n`, 61 for `3n`, 73 for `3.5n` and 60 for `4n`, so neither `3n` nor `4n` is better on every instance. Inside that range a single run moves by about `+-5`, which is the size of the measurement noise.
 
 The runs use `m_sub = 3n`, because it is as good as `4n` and takes about half the time. The rule was fixed on `I1`-`I5` and used unchanged on `I6`.
 
@@ -88,6 +88,14 @@ The runs use `m_sub = 3n`, because it is as good as `4n` and takes about half th
 | I6 | 65 | 0.005 | 195 | 196 | 24.2 | 40 | 23 | 16.1 |
 
 `estimator beta` is 40 for every instance because 40 is the lowest value `primal_usvp` can return (`estimator/lwe_primal.py:245-252`). Its condition is still defined below that, and [`scripts/estimator_min_beta.py`](scripts/estimator_min_beta.py) evaluates it directly: `beta = 2, 20, 25, 28, 25, 38` ([`results/estimator_min_beta.json`](results/estimator_min_beta.json)). [`NOTE.md`](NOTE.md) compares those with the measurements.
+
+### The estimator's condition at our dimensions
+
+`primal_usvp` reports a block size only at 40 and above, but its uSVP condition can be evaluated at any `d`. [`scripts/estimator_condition.py`](scripts/estimator_condition.py) evaluates it at the 25 dimensions used by the `m_sub` sweep ([`results/condition_vs_sweep.json`](results/condition_vs_sweep.json)).
+
+On the 22 points where both the condition and the attack give a number, the condition asks for a larger block size in 19. The median ratio is 1.67, with a range of 0.29 to 3.43. So it is conservative, but only by about a factor of two.
+
+The two edges are more interesting. At `d = 101` the condition finds no block size below 60 for `I4`, and the attack agrees: that is the one failed run in the sweep. At `d = 81` and `d = 91` it says the same for `I2` and `I3`, yet the attack solves them at 48 and 38. At those dimensions the reduced basis is still mostly `q`-vectors, and the GSA that the condition rests on does not describe that shape.
 
 Every secret was checked against all `m` samples and equals the planted one. The residual table is in [`results/summary.md`](results/summary.md) and the per-run JSON in [`results/attack/`](results/attack).
 

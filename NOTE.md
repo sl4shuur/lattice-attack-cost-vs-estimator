@@ -17,7 +17,7 @@ The model underneath is still defined below 40. The root-Hermite factors it uses
 | I5 | 40 | 25 | 15 | 29 |
 | I6 | 40 | 38 | 23 | 21 |
 
-So the model itself is 1.5 to 1.7 times high on `I3`-`I6`, 2.9 times high on `I2`, and slightly low on `I1`. That is a real answer, and it is much closer than the flat 40. Two things keep it coarse. The table of root-Hermite factors has only eight entries below 40, so the answer lands on its steps. And the estimator chooses its own `d` (83 to 175) while we use `m_sub = 3n` (`d` = 121 to 196), which is worth a factor of 2 to 9 on its own.
+So the model itself is 1.5 to 1.7 times high on `I3`-`I6`, 2.9 times high on `I2`, and slightly low on `I1`. That is a real answer, and it is much closer than the flat 40. The same holds across the 25 dimensions of the `m_sub` sweep: the condition is too high at 19 of the 22 points where both sides give a number, with a median ratio of 1.67. Two things keep it coarse. The table of root-Hermite factors has only eight entries below 40, so the answer lands on its steps. And the estimator chooses its own `d` (83 to 175) while we use `m_sub = 3n` (`d` = 121 to 196), which is worth a factor of 2 to 9 on its own.
 
 Nothing here is a bug. The floor is a design choice: the cost models the estimator reports (`RC.MATZOV` by default) describe sieving, which means nothing at `beta < 40`. The tool answers "how expensive", not "which block size will my laptop need".
 
