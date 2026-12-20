@@ -7,8 +7,8 @@ from fpylll import LLL, IntegerMatrix
 def embedding_generators(matrix: np.ndarray, rhs: np.ndarray, q: int, tau: int) -> np.ndarray:
     """Generators of the embedding lattice (dimension m_sub + 1, Kannan 1987).
 
-    Rows: the n columns of A, the vectors q*Z^m_sub, and (b | tau). The n first
-    rows are redundant. The target is (e | tau), with e = b - A s mod+- q.
+    Rows: the n columns of A, the vectors q*Z^m_sub, and (b | tau). The set is
+    dependent, so LLL leaves n zero rows. Target: (e | tau), e = b - A s mod+- q.
     """
     m_sub, n = matrix.shape
     zero_column = np.zeros((n, 1), dtype=np.int64)

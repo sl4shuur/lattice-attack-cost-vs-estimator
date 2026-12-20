@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from lwebonus.attack import as_record, run
+from lwebonus.attack import MAX_BETA, as_record, run
 from lwebonus.instances import generate
 from lwebonus.params import CALIBRATION, SEED
 
@@ -18,7 +18,7 @@ def main() -> None:
     for params in CALIBRATION:
         instance = generate(params, SEED)
         for multiple in MULTIPLES:
-            outcome = run(instance, m_sub=int(multiple * params.n), max_beta=60)
+            outcome = run(instance, m_sub=int(multiple * params.n), max_beta=MAX_BETA)
             records.append(as_record(outcome, params, SEED))
             OUTPUT.write_text(json.dumps(records, indent=2) + "\n")  # keep partial progress
 

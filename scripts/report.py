@@ -32,7 +32,14 @@ def fit_model(attacks: dict[str, dict]) -> BetaModel:
     return fit([(params, attacks[params.name]["beta"]) for params in CALIBRATION])
 
 
-COLUMNS = (
+def markdown_table(columns: tuple[str, ...], rows: list[tuple]) -> str:
+    head = "| " + " | ".join(columns) + " |"
+    rule = "|" + "---|" * len(columns)
+    body = ["| " + " | ".join(str(cell) for cell in row) + " |" for row in rows]
+    return "\n".join([head, rule, *body]) + "\n"
+
+
+BLOCK_SIZE_COLUMNS = (
     "inst",
     "n",
     "alpha",
@@ -43,20 +50,24 @@ COLUMNS = (
     "observed beta",
     "time (s)",
 )
+VERIFY_COLUMNS = ("inst", "m", "L2 norm of e", "sigma*sqrt(m)", "max abs e_i", "secret matches")
 
 
-def table(attacks, estimator, model: BetaModel) -> str:
-    head = "| " + " | ".join(COLUMNS) + " |"
-    rule = "|" + "---|" * len(COLUMNS)
+def block_size_table(attacks: dict, estimator: dict, model: BetaModel) -> str:
     rows = [
-        _row(params, attacks[params.name], estimator[params.name], model)
+        _block_size_cells(params, attacks[params.name], estimator[params.name], model)
         for params in done(attacks)
     ]
-    return "\n".join([head, rule, *rows]) + "\n"
+    return markdown_table(BLOCK_SIZE_COLUMNS, rows)
 
 
-def _row(params, run: dict, prediction: dict, model: BetaModel) -> str:
-    cells = (
+def verification_table(attacks: dict[str, dict]) -> str:
+    """Residual of the recovered secret, measured on all m samples."""
+    return markdown_table(VERIFY_COLUMNS, [_verify_cells(attacks[p.name]) for p in done(attacks)])
+
+
+def _block_size_cells(params, run: dict, prediction: dict, model: BetaModel) -> tuple:
+    return (
         params.name,
         params.n,
         f"{params.alpha:.3f}",
@@ -67,23 +78,11 @@ def _row(params, run: dict, prediction: dict, model: BetaModel) -> str:
         run["beta"],
         f"{run['seconds']:.1f}",
     )
-    return "| " + " | ".join(str(cell) for cell in cells) + " |"
 
 
-VERIFY_COLUMNS = ("inst", "m", "L2 norm of e", "sigma*sqrt(m)", "max abs e_i", "secret matches")
-
-
-def verification_table(attacks: dict[str, dict]) -> str:
-    """Residual of the recovered secret, measured on all m samples."""
-    head = "| " + " | ".join(VERIFY_COLUMNS) + " |"
-    rule = "|" + "---|" * len(VERIFY_COLUMNS)
-    rows = [_verify_row(attacks[params.name]) for params in done(attacks)]
-    return "\n".join([head, rule, *rows]) + "\n"
-
-
-def _verify_row(run: dict) -> str:
+def _verify_cells(run: dict) -> tuple:
     check = run["residual"]
-    cells = (
+    return (
         run["name"],
         run["m"],
         f"{check['l2']:.1f}",
@@ -91,7 +90,6 @@ def _verify_row(run: dict) -> str:
         check["linf"],
         "yes" if check["matches_planted_secret"] else "no",
     )
-    return "| " + " | ".join(str(cell) for cell in cells) + " |"
 
 
 def plot(attacks, estimator, model: BetaModel, path: Path) -> None:
@@ -151,6 +149,11 @@ def plot_sweep(path: Path) -> None:
     figure.savefig(path, dpi=150)
 
 
+def formula(model: BetaModel) -> str:
+    sign = "-" if model.intercept < 0 else "+"
+    return f"{model.slope:.3f} * n/ln(q/sigma) {sign} {abs(model.intercept):.3f}"
+
+
 def main() -> None:
     attacks, estimator = load_attacks(), load_estimator()
     model = fit_model(attacks)
@@ -158,9 +161,8 @@ def main() -> None:
     summary = RESULTS / "summary.md"
     summary.write_text(
         "# Summary\n\n"
-        f"Empirical model fitted on I1-I5: beta = {model.slope:.3f} * n/ln(q/sigma) "
-        f"- {abs(model.intercept):.3f}\n\n"
-        "## Block size\n\n" + table(attacks, estimator, model) + "\n"
+        f"Empirical model fitted on I1-I5: beta = {formula(model)}\n\n"
+        "## Block size\n\n" + block_size_table(attacks, estimator, model) + "\n"
         "`estimator beta` is 40 everywhere because 40 is the lowest value "
         "`primal_usvp` can return.\n\n"
         "## Verification on all m samples\n\n" + verification_table(attacks)

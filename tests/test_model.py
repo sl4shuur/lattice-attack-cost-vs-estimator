@@ -4,7 +4,7 @@ from lwebonus.model import BetaModel, fit, hardness
 from lwebonus.params import BY_NAME, CALIBRATION
 
 
-def test_hardness_grows_with_n_and_shrinks_with_alpha():
+def test_hardness_grows_with_n_and_with_alpha():
     # Same alpha, larger n -> harder.
     assert hardness(BY_NAME["I4"]) > hardness(BY_NAME["I1"])
     # Same n, larger alpha -> harder.

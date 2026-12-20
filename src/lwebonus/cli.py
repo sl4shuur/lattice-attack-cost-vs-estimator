@@ -4,19 +4,18 @@ import argparse
 import json
 from pathlib import Path
 
-from .attack import as_record, run
+from .attack import M_SUB_MULTIPLE, MAX_BETA, as_record, run
 from .instances import generate
 from .params import BY_NAME, SEED
 
 RESULTS = Path(__file__).resolve().parents[2] / "results"
-M_SUB_MULTIPLE = 3  # m_sub = 3n: as good as 4n in the sweep and twice as fast
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("name", choices=sorted(BY_NAME), help="instance to attack")
     parser.add_argument("--m-sub", type=int, default=None, help="samples to embed (default: 3n)")
-    parser.add_argument("--max-beta", type=int, default=60)
+    parser.add_argument("--max-beta", type=int, default=MAX_BETA)
     parser.add_argument("--step", type=int, default=1)
     parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--out", type=Path, default=None, help="where to write the JSON result")

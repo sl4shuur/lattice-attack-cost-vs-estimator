@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from lwebonus.attack import as_record, run
+from lwebonus.attack import M_SUB_MULTIPLE, MAX_BETA, as_record, run
 from lwebonus.instances import generate
 from lwebonus.params import ALL_PARAMS, SEED
 
@@ -17,7 +17,9 @@ def main() -> None:
     records: list[dict] = []
     for seed in EXTRA_SEEDS:
         for params in ALL_PARAMS:
-            outcome = run(generate(params, seed), m_sub=3 * params.n, max_beta=60)
+            outcome = run(
+                generate(params, seed), m_sub=M_SUB_MULTIPLE * params.n, max_beta=MAX_BETA
+            )
             records.append(as_record(outcome, params, seed))
             OUTPUT.write_text(json.dumps(records, indent=2) + "\n")
 
