@@ -17,9 +17,11 @@ The model underneath is still defined below 40, because the root-Hermite factors
 | I5 | 40 | 25 | 15 | 29 |
 | I6 | 40 | 38 | 23 | 21 |
 
-The model itself is 1.5 to 1.7 times high on `I3`-`I6`, 2.9 times high on `I2`, and slightly low on `I1`. Across the 25 sweep points the picture is the same: too high at 19 of the 22 points where both sides give a number, median ratio 1.67. So the real answer is "about 1.7 times the block size you need", not the flat 40. The three low points are all `I1`, where the condition returns 2, the bottom of the search range.
+The model itself is 1.5 to 1.7 times high on `I3`-`I6`, 2.9 times high on `I2`, and slightly low on `I1`. Across the 25 sweep points the picture is the same: too high at 22 of them, median ratio 1.67. So the real answer is "about 1.7 times the block size you need", not the flat 40. The three low points are all `I1`, where the condition returns 2, the bottom of the search range.
 
-Two things keep it coarse: the table has seven entries below 40, so answers land on its steps, and the estimator picks its own `d` (83 to 175) while we use `d = 121 to 196`, worth a factor of 2 to 9 by itself. The condition has a range of its own too: at the three sweep points where it finds no solution but the attack succeeds, the block size is a large part of the dimension (`48/81`, `38/91`), and the condition assumes `beta` much smaller than `d`.
+Two things keep it coarse: the table has seven entries below 40, so answers land on its steps, and the estimator picks its own `d` (83 to 175) while we use `d = 121 to 196`, worth a factor of 2 to 9 by itself.
+
+The error is not uniform, and it goes the useful way. The condition is loosest where the attack is easy (`I2` at `d = 121`: 24 against a measured 7) and tightest where it is hard. At the hardest point in the sweep, `I4` at `d = 101`, it says 81 and the attack needed 78, found after 2 h 34 min with the cap raised to 80.
 
 None of this is a bug. The floor is a design choice: the cost model it reports (`RC.MATZOV`) describes sieving, which means nothing at `beta < 40`. The tool answers "how expensive", not "what block size will my laptop need".
 

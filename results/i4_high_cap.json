@@ -1,0 +1,21 @@
+{
+  "name": "I4",
+  "seed": 4729,
+  "n": 50,
+  "alpha": 0.01,
+  "q": 2503,
+  "m": 2500,
+  "sigma": 9.9855,
+  "tau": 10,
+  "m_sub": 100,
+  "d": 101,
+  "beta": 78,
+  "seconds": 9237.15,
+  "residual": {
+    "l2": 493.4399659533062,
+    "linf": 45,
+    "sigma_sqrt_m": 499.27626392239307,
+    "accepted": true,
+    "matches_planted_secret": true
+  }
+}

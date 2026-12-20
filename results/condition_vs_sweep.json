@@ -38,7 +38,7 @@
     "name": "I2",
     "m_sub": 80,
     "d": 81,
-    "condition_beta": null,
+    "condition_beta": 79,
     "measured_beta": 48
   },
   {
@@ -73,7 +73,7 @@
     "name": "I3",
     "m_sub": 90,
     "d": 91,
-    "condition_beta": null,
+    "condition_beta": 79,
     "measured_beta": 38
   },
   {
@@ -108,7 +108,7 @@
     "name": "I4",
     "m_sub": 100,
     "d": 101,
-    "condition_beta": null,
+    "condition_beta": 81,
     "measured_beta": null
   },
   {

@@ -67,7 +67,7 @@ The runs in [`results/attack_at_estimator_d/`](results/attack_at_estimator_d) an
 
 ![block size against m_sub](results/sweep.png)
 
-`2n` is clearly bad: `I4` is not solved up to the cap `beta = 60`, and the others need `beta = 27 .. 48`. That failure is not an artefact of the cap: the estimator's own condition also has no solution below 60 at that dimension (see below). From `2.5n` up the picture is flat. Adding the five block sizes per column gives 77 for `2.5n`, 61 for `3n`, 73 for `3.5n` and 60 for `4n`, so neither `3n` nor `4n` is better on every instance. Inside that range a single run moves by about `+-5`, which is the size of the measurement noise.
+`2n` is clearly bad: `I4` is not solved up to the cap `beta = 60`, and the others need `beta = 27 .. 48`. That failure is the cap: with the cap at 80 the same run solves at `beta = 78`, after 2 h 34 min (see below). From `2.5n` up the picture is flat. Adding the five block sizes per column gives 77 for `2.5n`, 61 for `3n`, 73 for `3.5n` and 60 for `4n`, so neither `3n` nor `4n` is better on every instance. Inside that range a single run moves by about `+-5`, which is the size of the measurement noise.
 
 The runs use `m_sub = 3n`, because it is as good as `4n` and takes about half the time. The rule was fixed on `I1`-`I5` and used unchanged on `I6`.
 
@@ -94,13 +94,11 @@ The runs use `m_sub = 3n`, because it is as good as `4n` and takes about half th
 
 `primal_usvp` reports a block size only at 40 and above, but its uSVP condition can be evaluated at any `d`. [`scripts/estimator_condition.py`](scripts/estimator_condition.py) evaluates it at the 25 sweep points ([`results/condition_vs_sweep.json`](results/condition_vs_sweep.json)).
 
-On the 22 points where both the condition and the attack give a number, the condition asks for a larger block size in 19. The median ratio is 1.67, with a range of 0.29 to 3.43. So it is conservative, but only by about a factor of two.
+The condition asks for a larger block size at 22 of the 25 points, with a median ratio of 1.67. The three low points are all `I1`, where it returns 2, the bottom of the search range.
 
-The two edges are more interesting. At `d = 101` the condition finds no block size up to 60 for `I4`, and the attack agrees: that is the one failed run in the sweep. At `d = 81` and `d = 91` it says the same for `I2` and `I3`, yet the attack solves them at 48 and 38.
+How far it is off depends on how hard the point is, and not in the direction I expected. It is loosest where the attack is easy: at `I2` with `d = 121` it asks for 24 while the attack needs 7. It is tightest where the attack is hard. The hardest point in the sweep is `I4` at `d = 101`, the only one the capped sweep failed to solve. The condition says `beta = 81` there. Raising the cap to 80 and re-running ([`results/i4_high_cap.json`](results/i4_high_cap.json)) solved it at `beta = 78` after 2 h 34 min, so the condition was 4% high at the one point where the answer really matters.
 
-My first guess was that those bases are still `q`-ary, which the GSA cannot describe. [`scripts/basis_shape.py`](scripts/basis_shape.py) measures the Gram-Schmidt profile and says otherwise ([`results/basis_shape.json`](results/basis_shape.json)): at `d = 81, 91, 101` no norm is left at `q`, while at `d = 121, 136, 151` some still are. The `q`-ary shape is at the large end, not the small one.
-
-What the three points do share is a block size that is a large part of the dimension: `48/81` and `38/91`, against `7/121` and `17/136` where the condition works. The condition is derived for `beta` much smaller than `d`, so this is simply outside its range.
+My first guess for the mismatch was that the small-`d` bases are still `q`-ary, which the GSA cannot describe. [`scripts/basis_shape.py`](scripts/basis_shape.py) measures the Gram-Schmidt profile and says otherwise ([`results/basis_shape.json`](results/basis_shape.json)): at `d = 81, 91, 101` no norm is left at `q`, while at `d = 121, 136, 151` some still are. The `q`-ary shape is at the large end, not the small one.
 
 Every secret was checked against all `m` samples and equals the planted one. The residual table is in [`results/summary.md`](results/summary.md) and the per-run JSON in [`results/attack/`](results/attack).
 

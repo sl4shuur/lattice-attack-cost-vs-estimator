@@ -20,7 +20,7 @@ from lwebonus.params import ALL_PARAMS, CALIBRATION  # noqa: E402
 
 MIN_BETA_OUTPUT = ROOT / "results" / "estimator_min_beta.json"
 SWEEP_OUTPUT = ROOT / "results" / "condition_vs_sweep.json"
-BETA_RANGE = range(2, 61)
+BETA_RANGE = range(2, 121)  # wide enough that no sweep point comes back empty
 
 
 def normalized(params) -> tuple[LWEParameters, int]:
