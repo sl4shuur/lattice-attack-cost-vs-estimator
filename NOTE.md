@@ -17,9 +17,9 @@ The model underneath is still defined below 40, because the root-Hermite factors
 | I5 | 40 | 25 | 15 | 29 |
 | I6 | 40 | 38 | 23 | 21 |
 
-The model itself is 1.5 to 1.7 times high on `I3`-`I6`, 2.9 times high on `I2`, and slightly low on `I1`. Across the 25 sweep points the picture is the same: too high at 22 of them, median ratio 1.67. So the real answer is "about 1.7 times the block size you need", not the flat 40. The three low points are all `I1`, where the condition returns 2, the bottom of the search range.
+On `I3`-`I6` the model asks for 1.5 to 1.7 times the block size the attack needed. On `I2` it asks for 2.9 times. On `I1` it asks for a little less than the attack needed. Across the 25 sweep points the picture is the same: too high at 22 of them, median ratio 1.67. So the real answer is "about 1.7 times the block size you need", not the flat 40. The three low points are all `I1`, where the condition returns 2, the bottom of the search range.
 
-Two things keep it coarse: the table has seven entries below 40, so answers land on its steps, and the estimator picks its own `d` (83 to 175) while we use `d = 121 to 196`, worth a factor of 2 to 9 by itself.
+Two things keep it coarse. The table has only seven entries below 40, so the answer can take only one of those seven values. And the estimator picks its own `d` (83 to 175) while we use `d = 121 to 196`; that choice alone is worth a factor of 2 to 9.
 
 The error is not uniform, and it goes the useful way. The condition is loosest where the attack is easy (`I2` at `d = 121`: 24 against a measured 7) and tightest where it is hard. At the hardest point in the sweep, `I4` at `d = 101`, it says 81 and the attack needed 78, found after 2 h 34 min with the cap raised to 80.
 
@@ -36,6 +36,8 @@ The model is `beta = 5.930 * n/ln(q/sigma) - 37.831`, fitted on five points whos
 1. Different secret. Ours is uniform mod `q`, Kyber's is small. A small secret changes the attack, so the estimator puts the secret into the lattice too and uses `d = 998`. Our embedding never does that.
 2. Different number of samples. We have `m = n^2` and picked `m_sub = 3n`, a choice worth a factor of 2 to 9 in `beta`. Kyber gives `m = n = 512`, so the choice does not exist.
 3. The fit is noisy, and so is what it was fitted to. Its residuals have an rms of 3.46, and repeating the six instances over six seeds gives spreads of 5 to 20 block sizes. An error in the slope grows with `x`, and Kyber's `x` is 6.7 times larger than any we fitted.
-4. Wrong size range. Below `beta = 40` the estimator reads `delta(beta)` off a measured table; the asymptotic formula only takes over above that. Every point we fitted sits in the table range. The line we drew describes behaviour that does not continue to `beta` near 400. Kyber is also module-LWE, so its matrix is structured and ours is not.
+4. Wrong size range. Below `beta = 40` the estimator reads `delta(beta)` off a measured table; the formula only takes over above that. Every point we fitted sits in the table range, so the line we drew describes behaviour that does not continue to `beta` near 400.
+
+One more difference, outside that list: Kyber is module-LWE, so its matrix is structured and ours is not.
 
 Use the model only where it was fitted: `n` from 40 to 65, uniform secret, many samples. For ML-KEM-512, use `lattice-estimator`.
