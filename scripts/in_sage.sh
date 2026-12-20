@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
-# Run a command inside the official SageMath image with this repo mounted at /work.
-# The image entrypoint forwards its arguments to `sage -sh -c "$*"`, so pass a plain
-# command line without shell quoting, e.g.:
-#   scripts/in_sage.sh sage -python -m lwebonus.cli attack I1
+# Run a command in the SageMath image with the repo mounted at /work.
+# Args go to `sage -sh -c "$*"`, so pass a plain command line.
 set -euo pipefail
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 exec docker run --rm \
