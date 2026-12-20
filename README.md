@@ -37,9 +37,7 @@ docker pull sagemath/sagemath:latest
 git clone https://github.com/malb/lattice-estimator.git && git -C lattice-estimator checkout 6876cd0
 ```
 
-[`scripts/in_sage.sh`](scripts/in_sage.sh) pins the image by digest, so the tag above only needs to be new enough to contain it.
-
-[`scripts/in_sage.sh`](scripts/in_sage.sh) wraps the `docker run` call and mounts the repo at `/work`:
+[`scripts/in_sage.sh`](scripts/in_sage.sh) wraps the `docker run` call, mounts the repo at `/work` and pins the image by digest, so the tag above only has to be new enough to contain that digest:
 
 ```bash
 ./scripts/in_sage.sh sage -python scripts/run_estimator.py   # estimator.json, kyber512.json
