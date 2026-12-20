@@ -16,7 +16,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("name", choices=sorted(BY_NAME), help="instance to attack")
     parser.add_argument("--m-sub", type=int, default=None, help="samples to embed (default: 3n)")
     parser.add_argument("--max-beta", type=int, default=60)
-    parser.add_argument("--step", type=int, default=2)
+    parser.add_argument("--step", type=int, default=1)
     parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--out", type=Path, default=None, help="where to write the JSON result")
     args = parser.parse_args(argv)

@@ -7,15 +7,15 @@
   "m": 2500,
   "sigma": 9.9855,
   "tau": 10,
-  "m_sub": 132,
-  "d": 133,
-  "beta": 40,
-  "seconds": 6.35,
+  "m_sub": 150,
+  "d": 151,
+  "beta": 19,
+  "seconds": 5.55,
   "residual": {
     "l2": 493.4399659533062,
     "linf": 45,
     "sigma_sqrt_m": 499.27626392239307,
-    "matches_planted_secret": true,
-    "accepted": true
+    "accepted": true,
+    "matches_planted_secret": true
   }
 }

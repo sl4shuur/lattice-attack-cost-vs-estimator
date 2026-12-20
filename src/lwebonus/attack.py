@@ -42,7 +42,7 @@ def run(
     instance: LweInstance,
     m_sub: int,
     max_beta: int,
-    step: int = 2,
+    step: int = 1,
     log: Callable[[str], None] = print,
 ) -> AttackOutcome:
     """Reduce one basis progressively and stop at the first block size that reveals s."""
