@@ -1,9 +1,10 @@
 # Forecast for I6 (hold-out)
 
-Written and committed **before** the attack on `I6` was run.
+Written and committed **before** the attack on `I6` was run; the commit is tagged `i6-forecast`.
 
-`I6`: `n = 65`, `alpha = 0.005`, `q = 4229`, `m = 4225`, `sigma = 8.4356`, `tau = 8`.
-The attack will use the same rule as `I1`-`I5`: `m_sub = 3n = 195`, so `d = 196`, block size growing by 1, `beta` capped at 60.
+One later edit: `sigma` was printed as 8.4349 instead of 8.4356. The predictions below did not change.
+
+`I6`: `n = 65`, `alpha = 0.005`, `q = 4229`, `m = 4225`, `sigma = 8.4356`, `tau = 8`. The attack will use the same rule as `I1`-`I5`: `m_sub = 3n = 195`, so `d = 196`, block size growing by 1, `beta` capped at 60.
 
 ## Prediction 1: empirical model
 

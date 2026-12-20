@@ -33,21 +33,28 @@ The challenge page defines `alpha = sigma / q` ([LWE Challenge, "introduction"](
 Everything runs in the official SageMath image. It already has Sage 10.10, `fpylll` 0.6.4, numpy, matplotlib and pytest, so nothing is installed locally.
 
 ```bash
-docker pull sagemath/sagemath:latest
 git clone https://github.com/malb/lattice-estimator.git && git -C lattice-estimator checkout 6876cd0
 ```
 
-[`scripts/in_sage.sh`](scripts/in_sage.sh) wraps the `docker run` call, mounts the repo at `/work` and pins the image by digest, so the tag above only has to be new enough to contain that digest:
+[`scripts/in_sage.sh`](scripts/in_sage.sh) wraps the `docker run` call, mounts the repo at `/work` and names the image by digest, so docker pulls the right one on the first call:
 
 ```bash
 ./scripts/in_sage.sh sage -python scripts/run_estimator.py   # estimator.json, kyber512.json
 ./scripts/in_sage.sh sage -python scripts/sweep_msub.py      # sweep_msub.json
 ./scripts/in_sage.sh sage -python -m lwebonus.cli I1         # attack/I1.json
-./scripts/in_sage.sh sage -python scripts/report.py          # summary.md, summary.png
+./scripts/in_sage.sh sage -python scripts/seed_check.py      # seed_check.json
+./scripts/in_sage.sh sage -python scripts/report.py          # summary.md, summary.png, sweep.png
 ./scripts/in_sage.sh sage -python -m pytest -q
 ```
 
-The logs under [`results/logs/`](results/logs) are the stdout of those commands.
+The runs in [`results/attack_at_estimator_d/`](results/attack_at_estimator_d) and [`results/repeat/`](results/repeat) use the same entry point with explicit arguments:
+
+```bash
+./scripts/in_sage.sh sage -python -m lwebonus.cli I1 --m-sub 82 --out /work/results/attack_at_estimator_d/I1.json
+./scripts/in_sage.sh sage -python -m lwebonus.cli I1 --out /work/results/repeat/I1.json
+```
+
+[`results/logs/`](results/logs) holds the stdout of the attack runs and of the sweep.
 
 ## Attack
 
@@ -59,7 +66,7 @@ The logs under [`results/logs/`](results/logs) are the stdout of those commands.
 
 ![block size against m_sub](results/sweep.png)
 
-`2n` is clearly bad: `I4` does not finish below `beta = 60`, and the others need `beta = 27 .. 48`. From `2.5n` up the picture is flat. Adding the five block sizes per column gives 77 for `2.5n`, 61 for `3n`, 73 for `3.5n` and 60 for `4n`, so `3n` and `4n` are about equal and no column wins everywhere. Inside that range a single run moves by about `+-5`, which is the noise on one measurement.
+`2n` is clearly bad: `I4` is not solved up to the cap `beta = 60`, and the others need `beta = 27 .. 48`. From `2.5n` up the picture is flat. Adding the five block sizes per column gives 77 for `2.5n`, 61 for `3n`, 73 for `3.5n` and 60 for `4n`, so neither `3n` nor `4n` is better on every instance. Inside that range a single run moves by about `+-5`, which is the size of the measurement noise.
 
 The runs use `m_sub = 3n`, because it is as good as `4n` and takes about half the time. The rule was fixed on `I1`-`I5` and used unchanged on `I6`.
 
@@ -92,17 +99,19 @@ beta = 5.930 * n/ln(q/sigma) - 37.831
 
 On the hold-out `I6` it predicted `beta = 24` and the attack needed `23`. The prediction was committed in [`I6_forecast.md`](I6_forecast.md) before the run, at the tag `i6-forecast`.
 
-The table above uses `m_sub = 3n`, which is our choice and not the estimator's. The attack was also run at the estimator's own `d` ([`results/attack_at_estimator_d/`](results/attack_at_estimator_d)); there it needs `beta = 23, 22, 17, 25, 29, 21`, so at the same dimension the estimator is 1.4 to 2.4 times too high.
+The table above uses `m_sub = 3n`, which is our choice and not the estimator's. The attack was also run at the estimator's own `d` ([`results/attack_at_estimator_d/`](results/attack_at_estimator_d)); there it needs `beta = 23, 22, 17, 25, 29, 21`, so the reported 40 is 1.4 to 2.4 times the block size really needed at that dimension.
 
 ### Noise from the seed
 
 Each row above is one draw. [`scripts/seed_check.py`](scripts/seed_check.py) repeats all six with two more seeds ([`results/seed_check.json`](results/seed_check.json)), and `beta` moves a lot: `I1` 3-7, `I2` 7-13, `I3` 11-17, `I4` 15-29, `I5` 15-21, `I6` 22-28.
 
-The model follows the average better than any single run. Over the six instances its rms error is 3.19 against the seed 4729 run and 2.43 against the mean of three seeds. For `I6` the model says 24.2 and the three seeds average 24.3. So a single measured `beta` should be read as `+-5`, and the model is about as accurate as that noise allows.
+The model is closer to the 3-seed mean than to the single seed 4729 run: over the six instances its rms error is 2.43 against the mean and 3.19 against that one run. For `I6` the model says 24.2 and the three seeds average 24.3. So a single measured `beta` should be read as `+-5`, or `+-7` on `I4`, and the model is about as accurate as that noise allows.
 
 ### Timings
 
-Timings are single-threaded, on one core of the container, and include LLL on the generating set. Re-running all six gives the same `beta` and the same residual norms, so the numbers above are reproducible.
+Timings are single-threaded, on one core of the container, and include LLL on the generating set.
+
+All six were run a second time into [`results/repeat/`](results/repeat). Every `beta` and every residual norm is identical, so the numbers above are reproducible.
 
 ## Deliverables
 
