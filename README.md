@@ -57,6 +57,8 @@ The logs under [`results/logs/`](results/logs) are the stdout of those commands.
 
 `m_sub` is free, so it was measured. [`scripts/sweep_msub.py`](scripts/sweep_msub.py) runs the attack on `I1`-`I5` with `m_sub = 2n, 2.5n, 3n, 3.5n, 4n` ([`results/sweep_msub.json`](results/sweep_msub.json)).
 
+![block size against m_sub](results/sweep.png)
+
 `2n` is clearly bad: `I4` does not finish below `beta = 60`, and the others need `beta = 27 .. 48`. From `2.5n` up the picture is flat. Adding the five block sizes per column gives 77 for `2.5n`, 61 for `3n`, 73 for `3.5n` and 60 for `4n`, so `3n` and `4n` are about equal and no column wins everywhere. Inside that range a single run moves by about `+-5`, which is the noise on one measurement.
 
 The runs use `m_sub = 3n`, because it is as good as `4n` and takes about half the time. The rule was fixed on `I1`-`I5` and used unchanged on `I6`.

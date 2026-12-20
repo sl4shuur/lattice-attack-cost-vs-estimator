@@ -128,6 +128,29 @@ def done(attacks: dict[str, dict]) -> list:
     return [params for params in ALL_PARAMS if params.name in attacks]
 
 
+def plot_sweep(path: Path) -> None:
+    """beta against m_sub/n, the measurement behind the m_sub = 3n rule."""
+    rows = json.loads((RESULTS / "sweep_msub.json").read_text())
+    figure, axes = plt.subplots(figsize=(7, 4.2))
+    for params in CALIBRATION:
+        points = [r for r in rows if r["name"] == params.name and r["beta"] is not None]
+        axes.plot(
+            [r["m_sub"] / r["n"] for r in points],
+            [r["beta"] for r in points],
+            "o-",
+            label=params.name,
+        )
+    axes.axvline(3.0, color="#555555", linestyle=":", linewidth=1)
+    axes.annotate("rule: 3n", xy=(3.02, 45), fontsize=9, color="#555555")
+    axes.set_xlabel("m_sub / n")
+    axes.set_ylabel("BKZ block size beta")
+    axes.set_title("Block size against the number of embedded samples")
+    axes.grid(axis="y", alpha=0.3)
+    axes.legend(frameon=False, ncol=5)
+    figure.tight_layout()
+    figure.savefig(path, dpi=150)
+
+
 def main() -> None:
     attacks, estimator = load_attacks(), load_estimator()
     model = fit_model(attacks)
@@ -143,6 +166,7 @@ def main() -> None:
         "## Verification on all m samples\n\n" + verification_table(attacks)
     )
     plot(attacks, estimator, model, RESULTS / "summary.png")
+    plot_sweep(RESULTS / "sweep.png")
     (RESULTS / "model.json").write_text(json.dumps(model.as_dict(), indent=2) + "\n")
     print(summary.read_text())
 
