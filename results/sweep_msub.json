@@ -6,7 +6,7 @@
     "m_sub": 80,
     "d": 81,
     "beta": 34,
-    "seconds": 1.19,
+    "seconds": 1.16,
     "verified": true
   },
   {
@@ -26,7 +26,7 @@
     "m_sub": 120,
     "d": 121,
     "beta": 10,
-    "seconds": 1.08,
+    "seconds": 1.07,
     "verified": true
   },
   {
@@ -36,7 +36,7 @@
     "m_sub": 140,
     "d": 141,
     "beta": 12,
-    "seconds": 1.8,
+    "seconds": 1.76,
     "verified": true
   },
   {
@@ -46,7 +46,7 @@
     "m_sub": 160,
     "d": 161,
     "beta": 16,
-    "seconds": 2.89,
+    "seconds": 2.91,
     "verified": true
   },
   {
@@ -56,7 +56,7 @@
     "m_sub": 80,
     "d": 81,
     "beta": null,
-    "seconds": 34.07,
+    "seconds": 33.85,
     "verified": false
   },
   {
@@ -66,7 +66,7 @@
     "m_sub": 100,
     "d": 101,
     "beta": 26,
-    "seconds": 1.65,
+    "seconds": 1.67,
     "verified": true
   },
   {
@@ -76,7 +76,7 @@
     "m_sub": 120,
     "d": 121,
     "beta": 20,
-    "seconds": 1.85,
+    "seconds": 1.9,
     "verified": true
   },
   {
@@ -86,7 +86,7 @@
     "m_sub": 140,
     "d": 141,
     "beta": 20,
-    "seconds": 2.79,
+    "seconds": 2.8,
     "verified": true
   },
   {
@@ -96,7 +96,7 @@
     "m_sub": 160,
     "d": 161,
     "beta": 26,
-    "seconds": 4.95,
+    "seconds": 5.07,
     "verified": true
   },
   {
@@ -106,7 +106,7 @@
     "m_sub": 90,
     "d": 91,
     "beta": 46,
-    "seconds": 4.91,
+    "seconds": 4.95,
     "verified": true
   },
   {
@@ -116,7 +116,7 @@
     "m_sub": 112,
     "d": 113,
     "beta": 38,
-    "seconds": 3.64,
+    "seconds": 3.73,
     "verified": true
   },
   {
@@ -126,7 +126,7 @@
     "m_sub": 135,
     "d": 136,
     "beta": 26,
-    "seconds": 3.55,
+    "seconds": 3.54,
     "verified": true
   },
   {
@@ -136,7 +136,7 @@
     "m_sub": 157,
     "d": 158,
     "beta": 16,
-    "seconds": 3.19,
+    "seconds": 3.18,
     "verified": true
   },
   {
@@ -146,7 +146,17 @@
     "m_sub": 180,
     "d": 181,
     "beta": 22,
-    "seconds": 6.03,
+    "seconds": 6.15,
     "verified": true
+  },
+  {
+    "name": "I4",
+    "n": 50,
+    "alpha": 0.01,
+    "m_sub": 100,
+    "d": 101,
+    "beta": null,
+    "seconds": 86.69,
+    "verified": false
   }
 ]
