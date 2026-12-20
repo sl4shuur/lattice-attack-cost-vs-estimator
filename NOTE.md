@@ -6,7 +6,7 @@
 
 The 40 is a floor, not an answer: the search over block sizes starts at 40 (`estimator/lwe_primal.py:245-252`), so the function cannot return less. It is a correct upper bound and nothing more.
 
-The model underneath is still defined below 40. The root-Hermite factors it uses for `beta <= 40` are a measured table from real `fpylll` runs (`estimator/reduction.py:59-66`), so the uSVP condition can be evaluated there directly. [`scripts/estimator_condition.py`](scripts/estimator_condition.py) does that:
+The model underneath is still defined below 40. The root-Hermite factors it uses for `beta <= 40` are a measured table from real `fpylll` runs (`estimator/reduction.py:22-68`), so the uSVP condition can be evaluated there directly. [`scripts/estimator_condition.py`](scripts/estimator_condition.py) does that:
 
 | inst | reported by primal_usvp | smallest beta its condition allows | measured at `m_sub = 3n` | measured at the estimator's `d` |
 |---|---|---|---|---|
@@ -17,11 +17,13 @@ The model underneath is still defined below 40. The root-Hermite factors it uses
 | I5 | 40 | 25 | 15 | 29 |
 | I6 | 40 | 38 | 23 | 21 |
 
-The model itself is 1.5 to 1.7 times high on `I3`-`I6`, 2.9 times high on `I2`, and slightly low on `I1`. Across the 25 dimensions of the `m_sub` sweep the picture is the same: too high at 19 of the 22 points where both sides give a number, median ratio 1.67. So the real answer is "about twice the block size you need", not the flat 40.
+The model itself is 1.5 to 1.7 times high on `I3`-`I6`, 2.9 times high on `I2`, and slightly low on `I1`. Across the 25 sweep points the picture is the same: too high at 19 of the 22 points where both sides give a number, median ratio 1.67. So the real answer is "about 1.7 times the block size you need", not the flat 40. The three low points are all `I1`, where the condition returns 2, the bottom of the search range.
 
-Two things keep it coarse. The table of root-Hermite factors has eight entries below 40, so the answer lands on its steps. And the estimator picks its own `d` (83 to 175) while we use `m_sub = 3n` (`d` = 121 to 196), which is worth a factor of 2 to 9 by itself.
+Two things keep it coarse. The table of root-Hermite factors has seven entries below 40, so the answer lands on its steps. And the estimator picks its own `d` (83 to 175) while we use `m_sub = 3n` (`d` = 121 to 196), which is worth a factor of 2 to 9 by itself.
 
 None of this is a bug. The floor is a design choice: the cost model it reports (`RC.MATZOV`) describes sieving, which means nothing at `beta < 40`. The tool answers "how expensive", not "what block size will my laptop need".
+
+The condition also has a range of its own: at the three sweep points where it finds no solution but the attack succeeds, the block size needed is a large part of the dimension (`48/81`, `38/91`), and the condition is derived for `beta` much smaller than `d`.
 
 For an engineer: use `lattice-estimator` to choose parameters for a real scheme. For a small instance, measure. If you want a number from it anyway, read its condition instead of its reported block size.
 

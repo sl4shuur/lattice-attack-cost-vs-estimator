@@ -92,11 +92,15 @@ The runs use `m_sub = 3n`, because it is as good as `4n` and takes about half th
 
 ### The estimator's condition at our dimensions
 
-`primal_usvp` reports a block size only at 40 and above, but its uSVP condition can be evaluated at any `d`. [`scripts/estimator_condition.py`](scripts/estimator_condition.py) evaluates it at the 25 dimensions used by the `m_sub` sweep ([`results/condition_vs_sweep.json`](results/condition_vs_sweep.json)).
+`primal_usvp` reports a block size only at 40 and above, but its uSVP condition can be evaluated at any `d`. [`scripts/estimator_condition.py`](scripts/estimator_condition.py) evaluates it at the 25 sweep points ([`results/condition_vs_sweep.json`](results/condition_vs_sweep.json)).
 
 On the 22 points where both the condition and the attack give a number, the condition asks for a larger block size in 19. The median ratio is 1.67, with a range of 0.29 to 3.43. So it is conservative, but only by about a factor of two.
 
-The two edges are more interesting. At `d = 101` the condition finds no block size below 60 for `I4`, and the attack agrees: that is the one failed run in the sweep. At `d = 81` and `d = 91` it says the same for `I2` and `I3`, yet the attack solves them at 48 and 38. At those dimensions the reduced basis is still mostly `q`-vectors, and the GSA that the condition rests on does not describe that shape.
+The two edges are more interesting. At `d = 101` the condition finds no block size up to 60 for `I4`, and the attack agrees: that is the one failed run in the sweep. At `d = 81` and `d = 91` it says the same for `I2` and `I3`, yet the attack solves them at 48 and 38.
+
+My first guess was that those bases are still `q`-ary, which the GSA cannot describe. [`scripts/basis_shape.py`](scripts/basis_shape.py) measures the Gram-Schmidt profile and says otherwise ([`results/basis_shape.json`](results/basis_shape.json)): at `d = 81, 91, 101` no norm is left at `q`, while at `d = 121, 136, 151` some still are. The `q`-ary shape is at the large end, not the small one.
+
+What the three points do share is a block size that is a large part of the dimension: `48/81` and `38/91`, against `7/121` and `17/136` where the condition works. The condition is derived for `beta` much smaller than `d`, so this is simply outside its range.
 
 Every secret was checked against all `m` samples and equals the planted one. The residual table is in [`results/summary.md`](results/summary.md) and the per-run JSON in [`results/attack/`](results/attack).
 

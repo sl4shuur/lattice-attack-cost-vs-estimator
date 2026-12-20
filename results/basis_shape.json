@@ -1,0 +1,56 @@
+[
+  {
+    "name": "I2",
+    "m_sub": 80,
+    "d": 81,
+    "at_q": 0,
+    "at_one": 0,
+    "first_norm": 205.8,
+    "last_norm": 10.0
+  },
+  {
+    "name": "I2",
+    "m_sub": 120,
+    "d": 121,
+    "at_q": 1,
+    "at_one": 0,
+    "first_norm": 1601.0,
+    "last_norm": 11.1058
+  },
+  {
+    "name": "I3",
+    "m_sub": 90,
+    "d": 91,
+    "at_q": 0,
+    "at_one": 0,
+    "first_norm": 284.2,
+    "last_norm": 10.0
+  },
+  {
+    "name": "I3",
+    "m_sub": 135,
+    "d": 136,
+    "at_q": 7,
+    "at_one": 0,
+    "first_norm": 2027.0,
+    "last_norm": 10.9032
+  },
+  {
+    "name": "I4",
+    "m_sub": 100,
+    "d": 101,
+    "at_q": 0,
+    "at_one": 0,
+    "first_norm": 324.48,
+    "last_norm": 10.0
+  },
+  {
+    "name": "I4",
+    "m_sub": 150,
+    "d": 151,
+    "at_q": 13,
+    "at_one": 0,
+    "first_norm": 2503.0,
+    "last_norm": 10.0
+  }
+]
