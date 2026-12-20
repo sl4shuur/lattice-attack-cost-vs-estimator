@@ -1,0 +1,227 @@
+[
+  {
+    "name": "I1",
+    "d": 81,
+    "condition_beta": 45,
+    "measured_beta": 27,
+    "ratio": 1.6667,
+    "beta_over_d": 0.3333,
+    "d_over_n": 2.025
+  },
+  {
+    "name": "I1",
+    "d": 101,
+    "condition_beta": 2,
+    "measured_beta": 7,
+    "ratio": 0.2857,
+    "beta_over_d": 0.0693,
+    "d_over_n": 2.525
+  },
+  {
+    "name": "I1",
+    "d": 121,
+    "condition_beta": 2,
+    "measured_beta": 3,
+    "ratio": 0.6667,
+    "beta_over_d": 0.0248,
+    "d_over_n": 3.025
+  },
+  {
+    "name": "I1",
+    "d": 141,
+    "condition_beta": 2,
+    "measured_beta": 5,
+    "ratio": 0.4,
+    "beta_over_d": 0.0355,
+    "d_over_n": 3.525
+  },
+  {
+    "name": "I1",
+    "d": 161,
+    "condition_beta": 5,
+    "measured_beta": 3,
+    "ratio": 1.6667,
+    "beta_over_d": 0.0186,
+    "d_over_n": 4.025
+  },
+  {
+    "name": "I2",
+    "d": 81,
+    "condition_beta": 79,
+    "measured_beta": 48,
+    "ratio": 1.6458,
+    "beta_over_d": 0.5926,
+    "d_over_n": 2.025
+  },
+  {
+    "name": "I2",
+    "d": 101,
+    "condition_beta": 40,
+    "measured_beta": 19,
+    "ratio": 2.1053,
+    "beta_over_d": 0.1881,
+    "d_over_n": 2.525
+  },
+  {
+    "name": "I2",
+    "d": 121,
+    "condition_beta": 24,
+    "measured_beta": 7,
+    "ratio": 3.4286,
+    "beta_over_d": 0.0579,
+    "d_over_n": 3.025
+  },
+  {
+    "name": "I2",
+    "d": 141,
+    "condition_beta": 20,
+    "measured_beta": 13,
+    "ratio": 1.5385,
+    "beta_over_d": 0.0922,
+    "d_over_n": 3.525
+  },
+  {
+    "name": "I2",
+    "d": 161,
+    "condition_beta": 20,
+    "measured_beta": 12,
+    "ratio": 1.6667,
+    "beta_over_d": 0.0745,
+    "d_over_n": 4.025
+  },
+  {
+    "name": "I3",
+    "d": 91,
+    "condition_beta": 79,
+    "measured_beta": 38,
+    "ratio": 2.0789,
+    "beta_over_d": 0.4176,
+    "d_over_n": 2.0222
+  },
+  {
+    "name": "I3",
+    "d": 113,
+    "condition_beta": 41,
+    "measured_beta": 15,
+    "ratio": 2.7333,
+    "beta_over_d": 0.1327,
+    "d_over_n": 2.5111
+  },
+  {
+    "name": "I3",
+    "d": 136,
+    "condition_beta": 25,
+    "measured_beta": 17,
+    "ratio": 1.4706,
+    "beta_over_d": 0.125,
+    "d_over_n": 3.0222
+  },
+  {
+    "name": "I3",
+    "d": 158,
+    "condition_beta": 25,
+    "measured_beta": 18,
+    "ratio": 1.3889,
+    "beta_over_d": 0.1139,
+    "d_over_n": 3.5111
+  },
+  {
+    "name": "I3",
+    "d": 181,
+    "condition_beta": 25,
+    "measured_beta": 13,
+    "ratio": 1.9231,
+    "beta_over_d": 0.0718,
+    "d_over_n": 4.0222
+  },
+  {
+    "name": "I4",
+    "d": 101,
+    "condition_beta": 81,
+    "measured_beta": 78,
+    "ratio": 1.0385,
+    "beta_over_d": 0.7723,
+    "d_over_n": 2.02
+  },
+  {
+    "name": "I4",
+    "d": 126,
+    "condition_beta": 44,
+    "measured_beta": 15,
+    "ratio": 2.9333,
+    "beta_over_d": 0.119,
+    "d_over_n": 2.52
+  },
+  {
+    "name": "I4",
+    "d": 151,
+    "condition_beta": 33,
+    "measured_beta": 19,
+    "ratio": 1.7368,
+    "beta_over_d": 0.1258,
+    "d_over_n": 3.02
+  },
+  {
+    "name": "I4",
+    "d": 176,
+    "condition_beta": 28,
+    "measured_beta": 21,
+    "ratio": 1.3333,
+    "beta_over_d": 0.1193,
+    "d_over_n": 3.52
+  },
+  {
+    "name": "I4",
+    "d": 201,
+    "condition_beta": 33,
+    "measured_beta": 18,
+    "ratio": 1.8333,
+    "beta_over_d": 0.0896,
+    "d_over_n": 4.02
+  },
+  {
+    "name": "I5",
+    "d": 121,
+    "condition_beta": 58,
+    "measured_beta": 38,
+    "ratio": 1.5263,
+    "beta_over_d": 0.314,
+    "d_over_n": 2.0167
+  },
+  {
+    "name": "I5",
+    "d": 151,
+    "condition_beta": 30,
+    "measured_beta": 21,
+    "ratio": 1.4286,
+    "beta_over_d": 0.1391,
+    "d_over_n": 2.5167
+  },
+  {
+    "name": "I5",
+    "d": 181,
+    "condition_beta": 25,
+    "measured_beta": 15,
+    "ratio": 1.6667,
+    "beta_over_d": 0.0829,
+    "d_over_n": 3.0167
+  },
+  {
+    "name": "I5",
+    "d": 211,
+    "condition_beta": 25,
+    "measured_beta": 16,
+    "ratio": 1.5625,
+    "beta_over_d": 0.0758,
+    "d_over_n": 3.5167
+  },
+  {
+    "name": "I5",
+    "d": 241,
+    "condition_beta": 28,
+    "measured_beta": 14,
+    "ratio": 2.0,
+    "beta_over_d": 0.0581,
+    "d_over_n": 4.0167
+  }
+]
